@@ -1,43 +1,68 @@
-# Modern UI Redesign — Progress Spec
+# Flagship UI Rebuild — Progress Spec
 
-Branch: `vibe/modern-ui-5a2f4b`
+Branch: `vibe/flagship-ui-935039`
 
 Workflow: per `AGENTS.md`, every push includes an updated progress spec.
 
 ## Goal
-Replace the outdated demo UI with a modern, mobile-first design. The previous
-session reached visual verification before crashing; this spec captures the
-target state so the work can be rebuilt and verified incrementally.
+
+The user reports the UI is broken and dated. Rebuild it as a modern, compact,
+snappy flagship interface, and fix the underlying fragility that caused the
+breakage.
+
+## Breakage fixes
+
+- [x] **`[hidden]` overridden by `display: flex`** — `.list-actions` set
+  `display: flex`, which beat the UA `[hidden]` rule, so "Clear checked" /
+  "Clear all" rendered on an empty list. Fixed with a global
+  `[hidden] { display: none !important; }` reset rule.
+- [x] **Fragile icons** — SVGs had no inline size/fill/stroke attributes, so a
+  stale or missing stylesheet rendered them as giant black shapes. Every icon
+  now carries inline `width`/`height`/`fill="none"`/`stroke="currentColor"`.
+- [x] **Hand-edited HTML drifting from templates** — `list.html` and
+  `recipe.html` were static files with a duplicated shell. All pages (menu,
+  recipe pages, list, redirect) are now generated from one shell in
+  `scripts/build.mjs`.
+- [x] **Emoji branding** — 🍲 brand mark and 🛒 empty state replaced with
+  inline SVG icons.
 
 ## Design targets
 
-- [x] **Mobile-first layout** — bottom tab bar on small screens, top nav on desktop
-- [x] **Modern recipe cards** — larger images, better typography, subtle shadows, hover lift
-- [x] **Dark mode** — follows `prefers-color-scheme`, manual toggle persisted in localStorage
-- [x] **Sticky add-to-list CTA** — on recipe pages, stays visible while scrolling on mobile
-- [x] **Round checkboxes** — custom-styled on the shopping list
-- [x] **Shopping-list progress summary** — "X of Y items checked" with a progress bar
-- [x] **Safe-area padding** — bottom nav respects `env(safe-area-inset-bottom)`
-- [x] **Desktop reading width** — constrained line length on recipe pages, balanced hero
+- [x] **Compact horizontal recipe cards on mobile** — 92px thumbnail, title,
+  meta, 2-line description, round add button; vertical photo grid on desktop
+- [x] **Sticky category chips with scroll-spy** on the menu page
+- [x] **Modern token system** — warm neutrals, deep green accent, hairline
+  borders, layered subtle shadows, `color-scheme`, dark mode with manual
+  toggle persisted in localStorage
+- [x] **Compact recipe page** — divider-row ingredients in one card, meta
+  chips, sticky CTA above the tab bar, tighter steps
+- [x] **Shopping list** — single-card divided rows, round checkboxes, progress
+  summary, SVG empty state, actions hidden when empty
+- [x] **Snappy** — 140ms transitions, `:active` press feedback, smooth anchor
+  scrolling, `prefers-reduced-motion` guard, lazy + async-decoding images,
+  backdrop-blur nav bars
+- [x] **Safe-area padding** — bottom nav and sticky CTA respect
+  `env(safe-area-inset-bottom)`
 
 ## Verification checklist
 
 - [x] `node scripts/build.mjs` generates all pages cleanly
 - [x] `node --test tests/*.test.cjs` passes (14/14)
-- [x] Mobile viewport (390px): bottom tab bar visible, cards stack, CTA reachable
-- [x] Desktop viewport (1280px): top nav, multi-column card grid, constrained reading width
-- [x] Dark mode: all pages render correctly with system dark preference
-- [x] Flow: add ingredients from menu → badge updates → list shows items → check off → progress updates
-- [x] No JavaScript errors, no horizontal overflow at any viewport
-- [x] Theme toggle persists across page loads via localStorage
-- [x] Headless Chromium: 22/22 automated checks pass
-- [x] Visual review of screenshots (mobile/desktop, light/dark) — clean
+- [ ] Playwright: no JS errors, no horizontal overflow at 390px and 1280px
+- [ ] Flow: add ingredients from menu → badge updates → list shows items →
+  check off → progress updates → clear checked/all
+- [ ] Empty list: actions and summary hidden, SVG empty state visible
+- [ ] Theme toggle works and persists across page loads
+- [ ] Screenshots reviewed: mobile/desktop × light/dark, all page types
 
 ## Log
 
-- **Session 1 (lost)**: Prior session reached visual verification, identified two refinements (safe-area padding, desktop hero balance), then crashed. No work was saved.
-- **Session 2 (this)**: Rebuilt from clean `main`.
-  - Commit 1: New `styles.css` (design tokens, dark mode, bottom nav, cards, round checkboxes, progress bar, sticky CTA) + `PROGRESS.md`
-  - Commit 2: New `build.mjs` (page shell, SVG icons, theme init), `js/app.js` (shared theme/badge logic), rebuilt `list.html` (progress summary, round checkboxes, empty state), updated `recipe.html` redirect. All 14 tests pass.
-  - Verification: Playwright + headless Chromium. 22/22 automated checks pass. Screenshots reviewed at 390px and 1280px, light and dark. Sticky CTA sits correctly above bottom tab bar. Theme toggle works and persists.
-  - Added root `AGENTS.md`: standing spec that agents always push frequently with an updated progress spec (requested by user after this redesign was rebuilt following a lost session).
+- **Session 1 (lost)**: first modern UI pass, crashed before saving.
+- **Session 2**: rebuilt and merged modern-ui PR (#3); user reports the result
+  is still broken and dated.
+- **Session 3 (this)**: flagship rebuild from clean `main`.
+  - Commit 1: new `scripts/build.mjs` (single shell, inline-sized SVG icons,
+    generated list/redirect pages, category chips), new `docs/styles.css`
+    (flagship token system, compact cards, `[hidden]` fix), `js/app.js`
+    scroll-spy, regenerated pages, this spec. Build clean, 14/14 node tests
+    pass. Visual verification in progress.

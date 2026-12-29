@@ -43,5 +43,26 @@
     });
   }
 
-  root.FCApp = { initThemeToggle, refreshBadge, toggleTheme };
+  function initScrollSpy() {
+    const chips = document.querySelectorAll('[data-chips] .chip');
+    if (!chips.length || !('IntersectionObserver' in root)) return;
+    const byId = {};
+    chips.forEach((chip) => {
+      byId[chip.getAttribute('href').slice(1)] = chip;
+    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          chips.forEach((chip) => chip.classList.remove('active'));
+          const chip = byId[entry.target.id];
+          if (chip) chip.classList.add('active');
+        });
+      },
+      { rootMargin: '-25% 0px -65% 0px' }
+    );
+    document.querySelectorAll('.category[id]').forEach((section) => observer.observe(section));
+  }
+
+  root.FCApp = { initThemeToggle, refreshBadge, toggleTheme, initScrollSpy };
 })(typeof self !== 'undefined' ? self : this);
