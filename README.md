@@ -9,12 +9,14 @@ to a shopping list with one tap. Duplicate products are merged (2 onions + 1 oni
 
 | Path | What it is |
 | --- | --- |
-| `docs/` | Clickable static demo (menu, recipes, shopping list). Data lives in the browser's localStorage. Published with GitHub Pages. |
+| `docs/` | Clickable static demo: menu grouped by categories (Soups, Main dishes, Salads, Breakfast), photo cards, one static page per recipe, shopping list. Data lives in the browser's localStorage. Published with GitHub Pages. |
 | `app/` | Real full-stack scaffold: FastAPI API + Postgres 17, same domain logic, ready to deploy. |
-| `tests/` | Node tests for the demo's shopping-list logic. |
+| `scripts/build.mjs` | Generates `docs/index.html` and `docs/recipe-<id>.html` from `docs/js/data.js`. Run `node scripts/build.mjs` after editing recipes. |
+| `tests/` | Node tests for the demo's shopping-list logic and the generated pages. |
 | `app/api/test_*.py` | Python tests for the API and its logic. |
 
-The demo recipes are synthetic sample data, safe for a public site.
+The demo recipes are synthetic sample data, safe for a public site. Photos are
+freely licensed images from Wikimedia Commons — see `docs/img/ATTRIBUTION.md` for credits.
 
 ## Run the clickable demo locally
 

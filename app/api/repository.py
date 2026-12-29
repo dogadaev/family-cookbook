@@ -77,11 +77,13 @@ class PostgresRepository:
     def _seed(self, conn: psycopg.Connection) -> None:
         for entry in seed.RECIPES:
             conn.execute(
-                "INSERT INTO recipes (id, name, description, servings, time_minutes, ingredients, steps)"
-                " VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (id) DO NOTHING",
+                "INSERT INTO recipes (id, name, category, image, description, servings, time_minutes, ingredients, steps)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT (id) DO NOTHING",
                 (
                     entry["id"],
                     entry["name"],
+                    entry["category"],
+                    entry["image"],
                     entry["description"],
                     entry["servings"],
                     entry["time_minutes"],
@@ -96,7 +98,7 @@ class PostgresRepository:
     def list_recipes(self) -> list[models.Recipe]:
         with self._connect() as conn:
             rows = conn.execute(
-                "SELECT id, name, description, servings, time_minutes, ingredients, steps"
+                "SELECT id, name, category, image, description, servings, time_minutes, ingredients, steps"
                 " FROM recipes ORDER BY name"
             ).fetchall()
         return [self._row_to_recipe(row) for row in rows]
@@ -104,7 +106,7 @@ class PostgresRepository:
     def get_recipe(self, recipe_id: str) -> models.Recipe | None:
         with self._connect() as conn:
             row = conn.execute(
-                "SELECT id, name, description, servings, time_minutes, ingredients, steps"
+                "SELECT id, name, category, image, description, servings, time_minutes, ingredients, steps"
                 " FROM recipes WHERE id = %s",
                 (recipe_id,),
             ).fetchone()
@@ -115,23 +117,27 @@ class PostgresRepository:
         return models.Recipe(
             id=row[0],
             name=row[1],
-            description=row[2],
-            servings=row[3],
-            time_minutes=row[4],
-            ingredients=row[5],
-            steps=row[6],
+            category=row[2],
+            image=row[3],
+            description=row[4],
+            servings=row[5],
+            time_minutes=row[6],
+            ingredients=row[7],
+            steps=row[8],
         )
 
     def create_recipe(self, data: models.RecipeCreate) -> models.Recipe:
         recipe = models.Recipe(id=slugify(data.name), **data.model_dump())
         with self._connect() as conn:
             conn.execute(
-                "INSERT INTO recipes (id, name, description, servings, time_minutes, ingredients, steps)"
-                " VALUES (%s, %s, %s, %s, %s, %s, %s)"
+                "INSERT INTO recipes (id, name, category, image, description, servings, time_minutes, ingredients, steps)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)"
                 " ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name",
                 (
                     recipe.id,
                     recipe.name,
+                    recipe.category,
+                    recipe.image,
                     recipe.description,
                     recipe.servings,
                     recipe.time_minutes,

@@ -23,6 +23,12 @@ class ApiTests(unittest.TestCase):
         self.assertIn("Borscht", names)
         self.assertEqual(len(names), 5)
 
+    def test_recipes_have_category_and_image(self):
+        response = self.client.get("/api/recipes")
+        for recipe in response.json():
+            self.assertTrue(recipe["category"], recipe["id"])
+            self.assertTrue(recipe["image"].startswith("img/"), recipe["id"])
+
     def test_get_unknown_recipe_returns_404(self):
         self.assertEqual(self.client.get("/api/recipes/nope").status_code, 404)
 

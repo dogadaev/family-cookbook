@@ -11,59 +11,106 @@
     <span class="brand">Family Cookbook</span>
     <span class="nav-links">
       <a href="index.html" class="active">Menu</a>
-      <a href="list.html">Shopping list <span id="list-badge" class="badge"></span></a>
+      <a href="list.html">Shopping list <span class="badge"></span></a>
     </span>
   </nav>
   <main>
     <h1>Family menu</h1>
     <p class="muted">Pick a meal to see the full recipe, or add its ingredients straight to the shopping list.</p>
-    <div id="recipe-cards" class="cards"></div>
+    <section class="category">
+      <h2>Soups</h2>
+      <div class="cards">
+      <article class="card">
+        <a href="recipe-borscht.html" class="card-image">
+          <img src="img/borscht.jpg" alt="Borscht" loading="lazy">
+        </a>
+        <div class="card-body">
+          <h3><a href="recipe-borscht.html">Borscht</a></h3>
+          <p class="muted">6 servings · 90 min</p>
+          <p>The family classic: beetroot soup with beef, cabbage and a spoon of sour cream.</p>
+          <button data-add="borscht">Add ingredients to list</button>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="category">
+      <h2>Main dishes</h2>
+      <div class="cards">
+      <article class="card">
+        <a href="recipe-varenyky.html" class="card-image">
+          <img src="img/varenyky.jpg" alt="Varenyky with potatoes" loading="lazy">
+        </a>
+        <div class="card-body">
+          <h3><a href="recipe-varenyky.html">Varenyky with potatoes</a></h3>
+          <p class="muted">4 servings · 120 min</p>
+          <p>Hand-folded dumplings with potato and onion filling, served with butter and sour cream.</p>
+          <button data-add="varenyky">Add ingredients to list</button>
+        </div>
+      </article>
+      <article class="card">
+        <a href="recipe-chicken-kiev.html" class="card-image">
+          <img src="img/chicken-kiev.jpg" alt="Chicken Kiev" loading="lazy">
+        </a>
+        <div class="card-body">
+          <h3><a href="recipe-chicken-kiev.html">Chicken Kiev</a></h3>
+          <p class="muted">4 servings · 45 min</p>
+          <p>Breaded chicken fillet with garlic-herb butter that melts out on the first cut.</p>
+          <button data-add="chicken-kiev">Add ingredients to list</button>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="category">
+      <h2>Salads</h2>
+      <div class="cards">
+      <article class="card">
+        <a href="recipe-olivier.html" class="card-image">
+          <img src="img/olivier.jpg" alt="Olivier salad" loading="lazy">
+        </a>
+        <div class="card-body">
+          <h3><a href="recipe-olivier.html">Olivier salad</a></h3>
+          <p class="muted">8 servings · 60 min</p>
+          <p>Festive potato salad with chicken, eggs, pickles and peas in mayonnaise.</p>
+          <button data-add="olivier">Add ingredients to list</button>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="category">
+      <h2>Breakfast</h2>
+      <div class="cards">
+      <article class="card">
+        <a href="recipe-syrniki.html" class="card-image">
+          <img src="img/syrniki.jpg" alt="Syrniki" loading="lazy">
+        </a>
+        <div class="card-body">
+          <h3><a href="recipe-syrniki.html">Syrniki</a></h3>
+          <p class="muted">3 servings · 30 min</p>
+          <p>Cottage cheese pancakes, crisp outside and soft inside. Weekend breakfast favorite.</p>
+          <button data-add="syrniki">Add ingredients to list</button>
+        </div>
+      </article>
+      </div>
+    </section>
   </main>
-  <script src="js/data.js"></script>
   <script src="js/logic.js"></script>
   <script src="js/store.js"></script>
   <script>
+    const RECIPES = {"borscht":{"ingredients":[{"name":"Beef","quantity":500,"unit":"g"},{"name":"Beetroot","quantity":2,"unit":"pcs"},{"name":"Potatoes","quantity":4,"unit":"pcs"},{"name":"Cabbage","quantity":300,"unit":"g"},{"name":"Carrot","quantity":1,"unit":"pcs"},{"name":"Onion","quantity":1,"unit":"pcs"},{"name":"Tomato paste","quantity":2,"unit":"tbsp"},{"name":"Garlic","quantity":2,"unit":"cloves"},{"name":"Sour cream","quantity":100,"unit":"g"}]},"varenyky":{"ingredients":[{"name":"Flour","quantity":500,"unit":"g"},{"name":"Potatoes","quantity":1,"unit":"kg"},{"name":"Onion","quantity":2,"unit":"pcs"},{"name":"Butter","quantity":100,"unit":"g"},{"name":"Sour cream","quantity":200,"unit":"g"},{"name":"Salt","quantity":1,"unit":"tsp"},{"name":"Egg","quantity":1,"unit":"pcs"}]},"chicken-kiev":{"ingredients":[{"name":"Chicken fillet","quantity":4,"unit":"pcs"},{"name":"Butter","quantity":150,"unit":"g"},{"name":"Dill","quantity":1,"unit":"bunch"},{"name":"Garlic","quantity":2,"unit":"cloves"},{"name":"Breadcrumbs","quantity":100,"unit":"g"},{"name":"Flour","quantity":100,"unit":"g"},{"name":"Egg","quantity":2,"unit":"pcs"},{"name":"Oil","quantity":500,"unit":"ml"}]},"olivier":{"ingredients":[{"name":"Potatoes","quantity":4,"unit":"pcs"},{"name":"Carrot","quantity":2,"unit":"pcs"},{"name":"Egg","quantity":5,"unit":"pcs"},{"name":"Chicken breast","quantity":400,"unit":"g"},{"name":"Pickles","quantity":200,"unit":"g"},{"name":"Green peas","quantity":1,"unit":"can"},{"name":"Mayonnaise","quantity":200,"unit":"g"}]},"syrniki":{"ingredients":[{"name":"Cottage cheese","quantity":500,"unit":"g"},{"name":"Egg","quantity":2,"unit":"pcs"},{"name":"Flour","quantity":4,"unit":"tbsp"},{"name":"Sugar","quantity":2,"unit":"tbsp"},{"name":"Oil","quantity":3,"unit":"tbsp"}]}};
     function refreshBadge() {
       const count = FCLogic.uncheckedCount(FCStore.load());
-      document.getElementById('list-badge').textContent = count ? String(count) : '';
+      document.querySelectorAll('.badge').forEach((badge) => {
+        badge.textContent = count ? String(count) : '';
+      });
     }
-
-    function renderCards() {
-      const container = document.getElementById('recipe-cards');
-      for (const recipe of FCData.recipes) {
-        const card = document.createElement('article');
-        card.className = 'card';
-
-        const title = document.createElement('h2');
-        const link = document.createElement('a');
-        link.href = 'recipe.html?id=' + encodeURIComponent(recipe.id);
-        link.textContent = recipe.name;
-        title.appendChild(link);
-        card.appendChild(title);
-
-        const meta = document.createElement('p');
-        meta.className = 'muted';
-        meta.textContent = recipe.servings + ' servings · ' + recipe.timeMinutes + ' min';
-        card.appendChild(meta);
-
-        const description = document.createElement('p');
-        description.textContent = recipe.description;
-        card.appendChild(description);
-
-        const addButton = document.createElement('button');
-        addButton.textContent = 'Add ingredients to list';
-        addButton.addEventListener('click', () => {
-          FCStore.save(FCLogic.addItems(FCStore.load(), recipe.ingredients));
-          addButton.textContent = 'Added ✓';
-          refreshBadge();
-        });
-        card.appendChild(addButton);
-
-        container.appendChild(card);
-      }
-    }
-
-    renderCards();
+    document.querySelectorAll('[data-add]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const recipe = RECIPES[button.dataset.add];
+        FCStore.save(FCLogic.addItems(FCStore.load(), recipe.ingredients));
+        button.textContent = 'Added ✓';
+        refreshBadge();
+      });
+    });
     refreshBadge();
   </script>
 </body>

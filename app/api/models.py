@@ -10,6 +10,8 @@ class Ingredient(BaseModel):
 class Recipe(BaseModel):
     id: str
     name: str
+    category: str = ""
+    image: str = ""
     description: str = ""
     servings: int = 1
     time_minutes: int = 0
@@ -19,6 +21,8 @@ class Recipe(BaseModel):
 
 class RecipeCreate(BaseModel):
     name: str
+    category: str = ""
+    image: str = ""
     description: str = ""
     servings: int = 1
     time_minutes: int = 0

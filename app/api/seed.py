@@ -2,6 +2,8 @@ RECIPES = [
     {
         "id": "borscht",
         "name": "Borscht",
+        "category": "Soups",
+        "image": "img/borscht.jpg",
         "description": "The family classic: beetroot soup with beef, cabbage and a spoon of sour cream.",
         "servings": 6,
         "time_minutes": 90,
@@ -27,6 +29,8 @@ RECIPES = [
     {
         "id": "varenyky",
         "name": "Varenyky with potatoes",
+        "category": "Main dishes",
+        "image": "img/varenyky.jpg",
         "description": "Hand-folded dumplings with potato and onion filling, served with butter and sour cream.",
         "servings": 4,
         "time_minutes": 120,
@@ -50,6 +54,8 @@ RECIPES = [
     {
         "id": "olivier",
         "name": "Olivier salad",
+        "category": "Salads",
+        "image": "img/olivier.jpg",
         "description": "Festive potato salad with chicken, eggs, pickles and peas in mayonnaise.",
         "servings": 8,
         "time_minutes": 60,
@@ -73,6 +79,8 @@ RECIPES = [
     {
         "id": "syrniki",
         "name": "Syrniki",
+        "category": "Breakfast",
+        "image": "img/syrniki.jpg",
         "description": "Cottage cheese pancakes, crisp outside and soft inside. Weekend breakfast favorite.",
         "servings": 3,
         "time_minutes": 30,
@@ -93,6 +101,8 @@ RECIPES = [
     {
         "id": "chicken-kiev",
         "name": "Chicken Kiev",
+        "category": "Main dishes",
+        "image": "img/chicken-kiev.jpg",
         "description": "Breaded chicken fillet with garlic-herb butter that melts out on the first cut.",
         "servings": 4,
         "time_minutes": 45,
