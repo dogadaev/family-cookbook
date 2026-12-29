@@ -1,0 +1,175 @@
+:root {
+  --accent: #2f7d4f;
+  --accent-dark: #256340;
+  --background: #faf8f5;
+  --card: #ffffff;
+  --text: #2b2620;
+  --muted: #7a7264;
+  --border: #e6dfd4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent-dark);
+}
+
+.nav-links a {
+  margin-left: 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links a.active {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+
+.badge:empty {
+  display: none;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+h1 {
+  margin-bottom: 4px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.card h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.card h2 a {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--accent-dark);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f0f7f2;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  margin: 12px 0 8px;
+}
+
+button.primary:hover {
+  background: var(--accent-dark);
+}
+
+.ingredients li,
+.steps li {
+  margin-bottom: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.shopping-list {
+  list-style: none;
+  padding: 0;
+}
+
+.shopping-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.shopping-list li.checked .item-label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.item-label {
+  flex: 1;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  color: var(--muted);
+  padding: 4px 8px;
+  font-size: 14px;
+}
+
+.link-button:hover {
+  color: var(--text);
+  background: none;
+  text-decoration: underline;
+}

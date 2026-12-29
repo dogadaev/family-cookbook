@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Cookbook — Shopping list</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand">Family Cookbook</span>
+    <span class="nav-links">
+      <a href="index.html">Menu</a>
+      <a href="list.html" class="active">Shopping list <span id="list-badge" class="badge"></span></a>
+    </span>
+  </nav>
+  <main>
+    <h1>Shopping list</h1>
+    <p class="muted">Ingredients from the meals you picked, merged by product. Data stays in this browser.</p>
+    <div class="actions">
+      <button id="clear-checked">Clear checked</button>
+      <button id="clear-all">Clear all</button>
+    </div>
+    <ul id="shopping-list" class="shopping-list"></ul>
+    <p id="empty-state" class="muted" hidden>The list is empty. Add ingredients from a recipe on the <a href="index.html">menu</a>.</p>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    function refreshBadge() {
+      const count = FCLogic.uncheckedCount(FCStore.load());
+      document.getElementById('list-badge').textContent = count ? String(count) : '';
+    }
+
+    function renderList() {
+      const list = FCStore.load();
+      const container = document.getElementById('shopping-list');
+      container.innerHTML = '';
+      document.getElementById('empty-state').hidden = list.length > 0;
+
+      for (const entry of list) {
+        const item = document.createElement('li');
+        item.className = entry.checked ? 'checked' : '';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = entry.checked;
+        checkbox.addEventListener('change', () => {
+          FCStore.save(FCLogic.toggleItem(FCStore.load(), entry.id));
+          renderList();
+          refreshBadge();
+        });
+        item.appendChild(checkbox);
+
+        const label = document.createElement('span');
+        label.className = 'item-label';
+        label.textContent = entry.name + (entry.quantity !== null ? ' — ' + FCLogic.formatQuantity(entry.quantity, entry.unit) : '');
+        item.appendChild(label);
+
+        const removeButton = document.createElement('button');
+        removeButton.className = 'link-button';
+        removeButton.textContent = 'Remove';
+        removeButton.addEventListener('click', () => {
+          FCStore.save(FCLogic.removeItem(FCStore.load(), entry.id));
+          renderList();
+          refreshBadge();
+        });
+        item.appendChild(removeButton);
+
+        container.appendChild(item);
+      }
+    }
+
+    document.getElementById('clear-checked').addEventListener('click', () => {
+      FCStore.save(FCLogic.clearChecked(FCStore.load()));
+      renderList();
+      refreshBadge();
+    });
+
+    document.getElementById('clear-all').addEventListener('click', () => {
+      FCStore.save([]);
+      renderList();
+      refreshBadge();
+    });
+
+    renderList();
+    refreshBadge();
+  </script>
+</body>
+</html>

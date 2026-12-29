@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Cookbook — Recipe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand">Family Cookbook</span>
+    <span class="nav-links">
+      <a href="index.html">Menu</a>
+      <a href="list.html">Shopping list <span id="list-badge" class="badge"></span></a>
+    </span>
+  </nav>
+  <main id="recipe"></main>
+  <script src="js/data.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    function refreshBadge() {
+      const count = FCLogic.uncheckedCount(FCStore.load());
+      document.getElementById('list-badge').textContent = count ? String(count) : '';
+    }
+
+    function renderRecipe() {
+      const id = new URLSearchParams(location.search).get('id');
+      const recipe = FCData.recipes.find((entry) => entry.id === id);
+      const main = document.getElementById('recipe');
+      if (!recipe) {
+        main.innerHTML = '<h1>Recipe not found</h1><p><a href="index.html">Back to the menu</a></p>';
+        return;
+      }
+      document.title = 'Family Cookbook — ' + recipe.name;
+
+      const title = document.createElement('h1');
+      title.textContent = recipe.name;
+      main.appendChild(title);
+
+      const meta = document.createElement('p');
+      meta.className = 'muted';
+      meta.textContent = recipe.servings + ' servings · ' + recipe.timeMinutes + ' min';
+      main.appendChild(meta);
+
+      const description = document.createElement('p');
+      description.textContent = recipe.description;
+      main.appendChild(description);
+
+      const addButton = document.createElement('button');
+      addButton.className = 'primary';
+      addButton.textContent = 'Add all ingredients to shopping list';
+      addButton.addEventListener('click', () => {
+        FCStore.save(FCLogic.addItems(FCStore.load(), recipe.ingredients));
+        addButton.textContent = 'Added ✓ — open shopping list';
+        addButton.onclick = () => { location.href = 'list.html'; };
+        refreshBadge();
+      });
+      main.appendChild(addButton);
+
+      const ingredientsTitle = document.createElement('h2');
+      ingredientsTitle.textContent = 'Ingredients';
+      main.appendChild(ingredientsTitle);
+
+      const list = document.createElement('ul');
+      list.className = 'ingredients';
+      for (const ingredient of recipe.ingredients) {
+        const item = document.createElement('li');
+        item.textContent = FCLogic.formatQuantity(ingredient.quantity, ingredient.unit) + ' — ' + ingredient.name;
+        list.appendChild(item);
+      }
+      main.appendChild(list);
+
+      const stepsTitle = document.createElement('h2');
+      stepsTitle.textContent = 'Steps';
+      main.appendChild(stepsTitle);
+
+      const steps = document.createElement('ol');
+      steps.className = 'steps';
+      for (const step of recipe.steps) {
+        const item = document.createElement('li');
+        item.textContent = step;
+        steps.appendChild(item);
+      }
+      main.appendChild(steps);
+    }
+
+    renderRecipe();
+    refreshBadge();
+  </script>
+</body>
+</html>
