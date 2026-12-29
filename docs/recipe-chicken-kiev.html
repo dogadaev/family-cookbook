@@ -2,65 +2,83 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Family Cookbook — Chicken Kiev</title>
   <link rel="stylesheet" href="styles.css">
+  <script>
+(function(){try{var t=localStorage.getItem('fc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 </head>
-<body>
+<body class="recipe-page">
   <nav class="nav">
-    <span class="brand">Family Cookbook</span>
+    <a href="index.html" class="brand"><span class="brand-icon">🍲</span>Family Cookbook</a>
     <span class="nav-links">
       <a href="index.html" class="active">Menu</a>
       <a href="list.html">Shopping list <span class="badge"></span></a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     </span>
   </nav>
   <main>
-    <p><a href="index.html">← Back to the menu</a></p>
-    <img class="hero" src="img/chicken-kiev.jpg" alt="Chicken Kiev">
-    <p class="category-label">Main dishes</p>
-    <h1>Chicken Kiev</h1>
-    <p class="muted">4 servings · 45 min</p>
-    <p>Breaded chicken fillet with garlic-herb butter that melts out on the first cut.</p>
-    <button class="primary" data-add="chicken-kiev">Add all ingredients to shopping list</button>
-    <h2>Ingredients</h2>
-    <ul class="ingredients">
-      <li>Chicken fillet — 4 pcs</li>
-      <li>Butter — 150 g</li>
-      <li>Dill — 1 bunch</li>
-      <li>Garlic — 2 cloves</li>
-      <li>Breadcrumbs — 100 g</li>
-      <li>Flour — 100 g</li>
-      <li>Egg — 2 pcs</li>
-      <li>Oil — 500 ml</li>
-    </ul>
-    <h2>Steps</h2>
-    <ol class="steps">
-      <li>Mix softened butter with chopped dill and crushed garlic. Chill into 4 logs.</li>
-      <li>Pound the fillets thin, wrap each around a butter log, sealing well.</li>
-      <li>Coat in flour, beaten egg, then breadcrumbs. Repeat egg and breadcrumbs once.</li>
-      <li>Freeze 15 minutes so the butter stays inside.</li>
-      <li>Deep-fry at 175 °C for 6-8 minutes until deep golden. Rest 3 minutes before cutting.</li>
-    </ol>
+    <div class="recipe-layout">
+      <a href="index.html" class="back-link"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to menu</a>
+      <img class="recipe-hero" src="img/chicken-kiev.jpg" alt="Chicken Kiev">
+      <div class="recipe-header">
+        <p class="category-label">Main dishes</p>
+        <h1>Chicken Kiev</h1>
+        <div class="recipe-meta">
+          <span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>4 servings</span>
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
+        </div>
+        <p class="recipe-description">Breaded chicken fillet with garlic-herb butter that melts out on the first cut.</p>
+      </div>
+      <div class="sticky-cta">
+        <button class="btn btn-primary btn-block" data-add="chicken-kiev"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Add all ingredients to list</button>
+      </div>
+      <section class="recipe-section">
+        <h2>Ingredients</h2>
+        <ul class="ingredients">
+          <li><span class="ing-name">Chicken fillet</span><span class="ing-amount">4 pcs</span></li>
+          <li><span class="ing-name">Butter</span><span class="ing-amount">150 g</span></li>
+          <li><span class="ing-name">Dill</span><span class="ing-amount">1 bunch</span></li>
+          <li><span class="ing-name">Garlic</span><span class="ing-amount">2 cloves</span></li>
+          <li><span class="ing-name">Breadcrumbs</span><span class="ing-amount">100 g</span></li>
+          <li><span class="ing-name">Flour</span><span class="ing-amount">100 g</span></li>
+          <li><span class="ing-name">Egg</span><span class="ing-amount">2 pcs</span></li>
+          <li><span class="ing-name">Oil</span><span class="ing-amount">500 ml</span></li>
+        </ul>
+      </section>
+      <section class="recipe-section">
+        <h2>Steps</h2>
+        <ol class="steps">
+          <li><span>Mix softened butter with chopped dill and crushed garlic. Chill into 4 logs.</span></li>
+          <li><span>Pound the fillets thin, wrap each around a butter log, sealing well.</span></li>
+          <li><span>Coat in flour, beaten egg, then breadcrumbs. Repeat egg and breadcrumbs once.</span></li>
+          <li><span>Freeze 15 minutes so the butter stays inside.</span></li>
+          <li><span>Deep-fry at 175 °C for 6-8 minutes until deep golden. Rest 3 minutes before cutting.</span></li>
+        </ol>
+      </section>
+    </div>
   </main>
+  <nav class="bottom-nav">
+    <a href="index.html" class="active"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></a>
+    <a href="list.html"><svg viewBox="0 0 24 24"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg><span>List</span><span class="badge"></span></a>
+    <button data-theme-toggle aria-label="Toggle dark mode"><svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Theme</span></button>
+  </nav>
   <script src="js/logic.js"></script>
   <script src="js/store.js"></script>
-  <script>
+  <script src="js/app.js"></script>
+  <script>FCApp.initThemeToggle();FCApp.refreshBadge();</script>
+<script>
     const RECIPES = {"borscht":{"ingredients":[{"name":"Beef","quantity":500,"unit":"g"},{"name":"Beetroot","quantity":2,"unit":"pcs"},{"name":"Potatoes","quantity":4,"unit":"pcs"},{"name":"Cabbage","quantity":300,"unit":"g"},{"name":"Carrot","quantity":1,"unit":"pcs"},{"name":"Onion","quantity":1,"unit":"pcs"},{"name":"Tomato paste","quantity":2,"unit":"tbsp"},{"name":"Garlic","quantity":2,"unit":"cloves"},{"name":"Sour cream","quantity":100,"unit":"g"}]},"varenyky":{"ingredients":[{"name":"Flour","quantity":500,"unit":"g"},{"name":"Potatoes","quantity":1,"unit":"kg"},{"name":"Onion","quantity":2,"unit":"pcs"},{"name":"Butter","quantity":100,"unit":"g"},{"name":"Sour cream","quantity":200,"unit":"g"},{"name":"Salt","quantity":1,"unit":"tsp"},{"name":"Egg","quantity":1,"unit":"pcs"}]},"chicken-kiev":{"ingredients":[{"name":"Chicken fillet","quantity":4,"unit":"pcs"},{"name":"Butter","quantity":150,"unit":"g"},{"name":"Dill","quantity":1,"unit":"bunch"},{"name":"Garlic","quantity":2,"unit":"cloves"},{"name":"Breadcrumbs","quantity":100,"unit":"g"},{"name":"Flour","quantity":100,"unit":"g"},{"name":"Egg","quantity":2,"unit":"pcs"},{"name":"Oil","quantity":500,"unit":"ml"}]},"olivier":{"ingredients":[{"name":"Potatoes","quantity":4,"unit":"pcs"},{"name":"Carrot","quantity":2,"unit":"pcs"},{"name":"Egg","quantity":5,"unit":"pcs"},{"name":"Chicken breast","quantity":400,"unit":"g"},{"name":"Pickles","quantity":200,"unit":"g"},{"name":"Green peas","quantity":1,"unit":"can"},{"name":"Mayonnaise","quantity":200,"unit":"g"}]},"syrniki":{"ingredients":[{"name":"Cottage cheese","quantity":500,"unit":"g"},{"name":"Egg","quantity":2,"unit":"pcs"},{"name":"Flour","quantity":4,"unit":"tbsp"},{"name":"Sugar","quantity":2,"unit":"tbsp"},{"name":"Oil","quantity":3,"unit":"tbsp"}]}};
-    function refreshBadge() {
-      const count = FCLogic.uncheckedCount(FCStore.load());
-      document.querySelectorAll('.badge').forEach((badge) => {
-        badge.textContent = count ? String(count) : '';
-      });
-    }
     document.querySelectorAll('[data-add]').forEach((button) => {
       button.addEventListener('click', () => {
         const recipe = RECIPES[button.dataset.add];
         FCStore.save(FCLogic.addItems(FCStore.load(), recipe.ingredients));
-        button.textContent = 'Added ✓';
-        refreshBadge();
+        button.classList.add('added');
+        button.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Added';
+        FCApp.refreshBadge();
       });
     });
-    refreshBadge();
   </script>
 </body>
 </html>

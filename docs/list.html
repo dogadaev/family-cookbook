@@ -2,35 +2,97 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Family Cookbook — Shopping list</title>
   <link rel="stylesheet" href="styles.css">
+  <script>
+(function(){try{var t=localStorage.getItem('fc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
 </head>
 <body>
   <nav class="nav">
-    <span class="brand">Family Cookbook</span>
+    <a href="index.html" class="brand"><span class="brand-icon">🍲</span>Family Cookbook</a>
     <span class="nav-links">
       <a href="index.html">Menu</a>
-      <a href="list.html" class="active">Shopping list <span id="list-badge" class="badge"></span></a>
+      <a href="list.html" class="active">Shopping list <span class="badge"></span></a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </span>
   </nav>
   <main>
-    <h1>Shopping list</h1>
-    <p class="muted">Ingredients from the meals you picked, merged by product. Data stays in this browser.</p>
-    <div class="actions">
-      <button id="clear-checked">Clear checked</button>
-      <button id="clear-all">Clear all</button>
+    <div class="list-layout">
+      <header class="page-header">
+        <h1>Shopping list</h1>
+        <p>Ingredients from the meals you picked, merged by product. Data stays in this browser.</p>
+      </header>
+
+      <div class="list-summary" id="list-summary" hidden>
+        <div class="list-summary-top">
+          <span class="list-summary-count" id="summary-count"></span>
+          <span class="list-summary-percent" id="summary-percent"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="list-actions" id="list-actions" hidden>
+        <button class="btn btn-outline" id="clear-checked">Clear checked</button>
+        <button class="btn btn-outline" id="clear-all">Clear all</button>
+      </div>
+
+      <ul id="shopping-list" class="shopping-list"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon">🛒</div>
+        <p>The list is empty.<br>Add ingredients from a recipe on the menu.</p>
+        <a href="index.html" class="btn btn-primary">Browse menu</a>
+      </div>
     </div>
-    <ul id="shopping-list" class="shopping-list"></ul>
-    <p id="empty-state" class="muted" hidden>The list is empty. Add ingredients from a recipe on the <a href="index.html">menu</a>.</p>
   </main>
-  <script src="js/data.js"></script>
+  <nav class="bottom-nav">
+    <a href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Menu</span>
+    </a>
+    <a href="list.html" class="active">
+      <svg viewBox="0 0 24 24"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg>
+      <span>List</span>
+      <span class="badge"></span>
+    </a>
+    <button data-theme-toggle aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span>Theme</span>
+    </button>
+  </nav>
   <script src="js/logic.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
   <script>
-    function refreshBadge() {
-      const count = FCLogic.uncheckedCount(FCStore.load());
-      document.getElementById('list-badge').textContent = count ? String(count) : '';
+    const trashIcon = '<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>';
+
+    function renderSummary(list) {
+      const summary = document.getElementById('list-summary');
+      const actions = document.getElementById('list-actions');
+      if (list.length === 0) {
+        summary.hidden = true;
+        actions.hidden = true;
+        return;
+      }
+      summary.hidden = false;
+      actions.hidden = false;
+
+      const total = list.length;
+      const done = list.filter((entry) => entry.checked).length;
+      const percent = Math.round((done / total) * 100);
+
+      document.getElementById('summary-count').innerHTML =
+        '<span class="done">' + done + '</span> of ' + total + ' items checked';
+      document.getElementById('summary-percent').textContent = percent + '%';
+      document.getElementById('progress-fill').style.width = percent + '%';
     }
 
     function renderList() {
@@ -38,6 +100,7 @@
       const container = document.getElementById('shopping-list');
       container.innerHTML = '';
       document.getElementById('empty-state').hidden = list.length > 0;
+      renderSummary(list);
 
       for (const entry of list) {
         const item = document.createElement('li');
@@ -45,26 +108,32 @@
 
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
+        checkbox.className = 'checkbox-round';
         checkbox.checked = entry.checked;
+        checkbox.setAttribute('aria-label', 'Mark ' + entry.name + ' as checked');
         checkbox.addEventListener('change', () => {
           FCStore.save(FCLogic.toggleItem(FCStore.load(), entry.id));
           renderList();
-          refreshBadge();
+          FCApp.refreshBadge();
         });
         item.appendChild(checkbox);
 
         const label = document.createElement('span');
         label.className = 'item-label';
-        label.textContent = entry.name + (entry.quantity !== null ? ' — ' + FCLogic.formatQuantity(entry.quantity, entry.unit) : '');
+        const qty = entry.quantity !== null
+          ? ' <span class="item-qty">' + FCLogic.formatQuantity(entry.quantity, entry.unit) + '</span>'
+          : '';
+        label.innerHTML = entry.name + qty;
         item.appendChild(label);
 
         const removeButton = document.createElement('button');
-        removeButton.className = 'link-button';
-        removeButton.textContent = 'Remove';
+        removeButton.className = 'item-remove';
+        removeButton.innerHTML = trashIcon;
+        removeButton.setAttribute('aria-label', 'Remove ' + entry.name);
         removeButton.addEventListener('click', () => {
           FCStore.save(FCLogic.removeItem(FCStore.load(), entry.id));
           renderList();
-          refreshBadge();
+          FCApp.refreshBadge();
         });
         item.appendChild(removeButton);
 
@@ -75,17 +144,18 @@
     document.getElementById('clear-checked').addEventListener('click', () => {
       FCStore.save(FCLogic.clearChecked(FCStore.load()));
       renderList();
-      refreshBadge();
+      FCApp.refreshBadge();
     });
 
     document.getElementById('clear-all').addEventListener('click', () => {
       FCStore.save([]);
       renderList();
-      refreshBadge();
+      FCApp.refreshBadge();
     });
 
+    FCApp.initThemeToggle();
     renderList();
-    refreshBadge();
+    FCApp.refreshBadge();
   </script>
 </body>
 </html>
