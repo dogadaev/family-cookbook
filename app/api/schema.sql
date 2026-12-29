@@ -1,12 +1,17 @@
 CREATE TABLE IF NOT EXISTS recipes (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT '',
+    image TEXT NOT NULL DEFAULT '',
     description TEXT NOT NULL DEFAULT '',
     servings INTEGER NOT NULL DEFAULT 1,
     time_minutes INTEGER NOT NULL DEFAULT 0,
     ingredients JSONB NOT NULL DEFAULT '[]'::jsonb,
     steps JSONB NOT NULL DEFAULT '[]'::jsonb
 );
+
+ALTER TABLE recipes ADD COLUMN IF NOT EXISTS category TEXT NOT NULL DEFAULT '';
+ALTER TABLE recipes ADD COLUMN IF NOT EXISTS image TEXT NOT NULL DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS shopping_items (
     id TEXT PRIMARY KEY,

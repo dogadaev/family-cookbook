@@ -8,6 +8,8 @@
       {
         id: 'borscht',
         name: 'Borscht',
+        category: 'Soups',
+        image: 'img/borscht.jpg',
         description: 'The family classic: beetroot soup with beef, cabbage and a spoon of sour cream.',
         servings: 6,
         timeMinutes: 90,
@@ -33,6 +35,8 @@
       {
         id: 'varenyky',
         name: 'Varenyky with potatoes',
+        category: 'Main dishes',
+        image: 'img/varenyky.jpg',
         description: 'Hand-folded dumplings with potato and onion filling, served with butter and sour cream.',
         servings: 4,
         timeMinutes: 120,
@@ -54,8 +58,36 @@
         ]
       },
       {
+        id: 'chicken-kiev',
+        name: 'Chicken Kiev',
+        category: 'Main dishes',
+        image: 'img/chicken-kiev.jpg',
+        description: 'Breaded chicken fillet with garlic-herb butter that melts out on the first cut.',
+        servings: 4,
+        timeMinutes: 45,
+        ingredients: [
+          { name: 'Chicken fillet', quantity: 4, unit: 'pcs' },
+          { name: 'Butter', quantity: 150, unit: 'g' },
+          { name: 'Dill', quantity: 1, unit: 'bunch' },
+          { name: 'Garlic', quantity: 2, unit: 'cloves' },
+          { name: 'Breadcrumbs', quantity: 100, unit: 'g' },
+          { name: 'Flour', quantity: 100, unit: 'g' },
+          { name: 'Egg', quantity: 2, unit: 'pcs' },
+          { name: 'Oil', quantity: 500, unit: 'ml' }
+        ],
+        steps: [
+          'Mix softened butter with chopped dill and crushed garlic. Chill into 4 logs.',
+          'Pound the fillets thin, wrap each around a butter log, sealing well.',
+          'Coat in flour, beaten egg, then breadcrumbs. Repeat egg and breadcrumbs once.',
+          'Freeze 15 minutes so the butter stays inside.',
+          'Deep-fry at 175 °C for 6-8 minutes until deep golden. Rest 3 minutes before cutting.'
+        ]
+      },
+      {
         id: 'olivier',
         name: 'Olivier salad',
+        category: 'Salads',
+        image: 'img/olivier.jpg',
         description: 'Festive potato salad with chicken, eggs, pickles and peas in mayonnaise.',
         servings: 8,
         timeMinutes: 60,
@@ -79,6 +111,8 @@
       {
         id: 'syrniki',
         name: 'Syrniki',
+        category: 'Breakfast',
+        image: 'img/syrniki.jpg',
         description: 'Cottage cheese pancakes, crisp outside and soft inside. Weekend breakfast favorite.',
         servings: 3,
         timeMinutes: 30,
@@ -94,30 +128,6 @@
           'Shape small patties with floured hands, about 1.5 cm thick.',
           'Fry in oil over medium heat, 3-4 minutes per side until golden.',
           'Serve warm with sour cream, jam or fresh berries.'
-        ]
-      },
-      {
-        id: 'chicken-kiev',
-        name: 'Chicken Kiev',
-        description: 'Breaded chicken fillet with garlic-herb butter that melts out on the first cut.',
-        servings: 4,
-        timeMinutes: 45,
-        ingredients: [
-          { name: 'Chicken fillet', quantity: 4, unit: 'pcs' },
-          { name: 'Butter', quantity: 150, unit: 'g' },
-          { name: 'Dill', quantity: 1, unit: 'bunch' },
-          { name: 'Garlic', quantity: 2, unit: 'cloves' },
-          { name: 'Breadcrumbs', quantity: 100, unit: 'g' },
-          { name: 'Flour', quantity: 100, unit: 'g' },
-          { name: 'Egg', quantity: 2, unit: 'pcs' },
-          { name: 'Oil', quantity: 500, unit: 'ml' }
-        ],
-        steps: [
-          'Mix softened butter with chopped dill and crushed garlic. Chill into 4 logs.',
-          'Pound the fillets thin, wrap each around a butter log, sealing well.',
-          'Coat in flour, beaten egg, then breadcrumbs. Repeat egg and breadcrumbs once.',
-          'Freeze 15 minutes so the butter stays inside.',
-          'Deep-fry at 175 °C for 6-8 minutes until deep golden. Rest 3 minutes before cutting.'
         ]
       }
     ]

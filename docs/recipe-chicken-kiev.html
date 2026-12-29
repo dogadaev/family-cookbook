@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Cookbook — Chicken Kiev</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand">Family Cookbook</span>
+    <span class="nav-links">
+      <a href="index.html" class="active">Menu</a>
+      <a href="list.html">Shopping list <span class="badge"></span></a>
+    </span>
+  </nav>
+  <main>
+    <p><a href="index.html">← Back to the menu</a></p>
+    <img class="hero" src="img/chicken-kiev.jpg" alt="Chicken Kiev">
+    <p class="category-label">Main dishes</p>
+    <h1>Chicken Kiev</h1>
+    <p class="muted">4 servings · 45 min</p>
+    <p>Breaded chicken fillet with garlic-herb butter that melts out on the first cut.</p>
+    <button class="primary" data-add="chicken-kiev">Add all ingredients to shopping list</button>
+    <h2>Ingredients</h2>
+    <ul class="ingredients">
+      <li>Chicken fillet — 4 pcs</li>
+      <li>Butter — 150 g</li>
+      <li>Dill — 1 bunch</li>
+      <li>Garlic — 2 cloves</li>
+      <li>Breadcrumbs — 100 g</li>
+      <li>Flour — 100 g</li>
+      <li>Egg — 2 pcs</li>
+      <li>Oil — 500 ml</li>
+    </ul>
+    <h2>Steps</h2>
+    <ol class="steps">
+      <li>Mix softened butter with chopped dill and crushed garlic. Chill into 4 logs.</li>
+      <li>Pound the fillets thin, wrap each around a butter log, sealing well.</li>
+      <li>Coat in flour, beaten egg, then breadcrumbs. Repeat egg and breadcrumbs once.</li>
+      <li>Freeze 15 minutes so the butter stays inside.</li>
+      <li>Deep-fry at 175 °C for 6-8 minutes until deep golden. Rest 3 minutes before cutting.</li>
+    </ol>
+  </main>
+  <script src="js/logic.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    const RECIPES = {"borscht":{"ingredients":[{"name":"Beef","quantity":500,"unit":"g"},{"name":"Beetroot","quantity":2,"unit":"pcs"},{"name":"Potatoes","quantity":4,"unit":"pcs"},{"name":"Cabbage","quantity":300,"unit":"g"},{"name":"Carrot","quantity":1,"unit":"pcs"},{"name":"Onion","quantity":1,"unit":"pcs"},{"name":"Tomato paste","quantity":2,"unit":"tbsp"},{"name":"Garlic","quantity":2,"unit":"cloves"},{"name":"Sour cream","quantity":100,"unit":"g"}]},"varenyky":{"ingredients":[{"name":"Flour","quantity":500,"unit":"g"},{"name":"Potatoes","quantity":1,"unit":"kg"},{"name":"Onion","quantity":2,"unit":"pcs"},{"name":"Butter","quantity":100,"unit":"g"},{"name":"Sour cream","quantity":200,"unit":"g"},{"name":"Salt","quantity":1,"unit":"tsp"},{"name":"Egg","quantity":1,"unit":"pcs"}]},"chicken-kiev":{"ingredients":[{"name":"Chicken fillet","quantity":4,"unit":"pcs"},{"name":"Butter","quantity":150,"unit":"g"},{"name":"Dill","quantity":1,"unit":"bunch"},{"name":"Garlic","quantity":2,"unit":"cloves"},{"name":"Breadcrumbs","quantity":100,"unit":"g"},{"name":"Flour","quantity":100,"unit":"g"},{"name":"Egg","quantity":2,"unit":"pcs"},{"name":"Oil","quantity":500,"unit":"ml"}]},"olivier":{"ingredients":[{"name":"Potatoes","quantity":4,"unit":"pcs"},{"name":"Carrot","quantity":2,"unit":"pcs"},{"name":"Egg","quantity":5,"unit":"pcs"},{"name":"Chicken breast","quantity":400,"unit":"g"},{"name":"Pickles","quantity":200,"unit":"g"},{"name":"Green peas","quantity":1,"unit":"can"},{"name":"Mayonnaise","quantity":200,"unit":"g"}]},"syrniki":{"ingredients":[{"name":"Cottage cheese","quantity":500,"unit":"g"},{"name":"Egg","quantity":2,"unit":"pcs"},{"name":"Flour","quantity":4,"unit":"tbsp"},{"name":"Sugar","quantity":2,"unit":"tbsp"},{"name":"Oil","quantity":3,"unit":"tbsp"}]}};
+    function refreshBadge() {
+      const count = FCLogic.uncheckedCount(FCStore.load());
+      document.querySelectorAll('.badge').forEach((badge) => {
+        badge.textContent = count ? String(count) : '';
+      });
+    }
+    document.querySelectorAll('[data-add]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const recipe = RECIPES[button.dataset.add];
+        FCStore.save(FCLogic.addItems(FCStore.load(), recipe.ingredients));
+        button.textContent = 'Added ✓';
+        refreshBadge();
+      });
+    });
+    refreshBadge();
+  </script>
+</body>
+</html>
