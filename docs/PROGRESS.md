@@ -2,6 +2,8 @@
 
 Branch: `vibe/modern-ui-5a2f4b`
 
+Workflow: per `AGENTS.md`, every push includes an updated progress spec.
+
 ## Goal
 Replace the outdated demo UI with a modern, mobile-first design. The previous
 session reached visual verification before crashing; this spec captures the
@@ -38,3 +40,4 @@ target state so the work can be rebuilt and verified incrementally.
   - Commit 1: New `styles.css` (design tokens, dark mode, bottom nav, cards, round checkboxes, progress bar, sticky CTA) + `PROGRESS.md`
   - Commit 2: New `build.mjs` (page shell, SVG icons, theme init), `js/app.js` (shared theme/badge logic), rebuilt `list.html` (progress summary, round checkboxes, empty state), updated `recipe.html` redirect. All 14 tests pass.
   - Verification: Playwright + headless Chromium. 22/22 automated checks pass. Screenshots reviewed at 390px and 1280px, light and dark. Sticky CTA sits correctly above bottom tab bar. Theme toggle works and persists.
+  - Added root `AGENTS.md`: standing spec that agents always push frequently with an updated progress spec (requested by user after this redesign was rebuilt following a lost session).
