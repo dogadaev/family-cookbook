@@ -103,11 +103,6 @@ const slug = (category) => CATEGORY_SLUGS[category] || 'cat';
 const card = (recipe) => `      <article class="card">
         <div class="card-body">
           <h3><a href="recipe-${esc(recipe.id)}.html">${esc(recipe.name)}</a></h3>
-          <div class="card-meta">
-            <span>${icons.servings}${recipe.servings} порц.</span>
-            <span>${icons.clock}${recipe.timeMinutes} мин</span>
-          </div>
-          <p class="description">${esc(recipe.description)}</p>
         </div>
         <button class="btn btn-secondary card-add" data-add="${esc(recipe.id)}" aria-label="Добавить ингредиенты: ${esc(recipe.name)}">${icons.plus}<span>В список</span></button>
       </article>`;

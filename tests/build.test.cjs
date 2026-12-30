@@ -18,10 +18,12 @@ test('each recipe has a generated page with photo, name and add button', () => {
     assert.ok(html.includes('<h1>' + recipe.name + '</h1>'), 'name missing in ' + file);
     assert.ok(html.includes('src="' + recipe.image + '"'), 'photo missing in ' + file);
     assert.ok(html.includes('data-add="' + recipe.id + '"'), 'add button missing in ' + file);
+    assert.ok(html.includes('recipe-meta'), 'meta missing in ' + file);
+    assert.ok(html.includes('recipe-description'), 'description missing in ' + file);
   }
 });
 
-test('menu links every recipe page and cards contain no images', () => {
+test('menu links every recipe page and cards are title + button only', () => {
   const html = readFileSync(path.join(docs, 'index.html'), 'utf8');
   for (const recipe of data.recipes) {
     assert.ok(html.includes('recipe-' + recipe.id + '.html'), 'link missing for ' + recipe.id);
@@ -30,6 +32,10 @@ test('menu links every recipe page and cards contain no images', () => {
   assert.ok(cards.length > 0, 'no cards found');
   for (const cardHtml of cards) {
     assert.ok(!cardHtml.includes('<img'), 'card must not contain an image');
+    assert.ok(!cardHtml.includes('card-meta'), 'card must not contain meta');
+    assert.ok(!cardHtml.includes('description'), 'card must not contain a description');
+    assert.ok(cardHtml.includes('<h3>'), 'card must contain a title');
+    assert.ok(cardHtml.includes('data-add='), 'card must contain an add button');
   }
 });
 
