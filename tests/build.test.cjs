@@ -23,20 +23,22 @@ test('each recipe has a generated page with photo, name and add button', () => {
   }
 });
 
-test('menu links every recipe page and cards are title + button only', () => {
+test('menu links every recipe page and cards show image, title, meta and add button', () => {
   const html = readFileSync(path.join(docs, 'index.html'), 'utf8');
   for (const recipe of data.recipes) {
     assert.ok(html.includes('recipe-' + recipe.id + '.html'), 'link missing for ' + recipe.id);
+    assert.ok(html.includes('src="' + recipe.image + '"'), 'card photo missing for ' + recipe.id);
   }
   const cards = html.match(/<article class="card">[\s\S]*?<\/article>/g) || [];
-  assert.ok(cards.length > 0, 'no cards found');
+  assert.equal(cards.length, data.recipes.length, 'card count should match recipe count');
   for (const cardHtml of cards) {
-    assert.ok(!cardHtml.includes('<img'), 'card must not contain an image');
-    assert.ok(!cardHtml.includes('card-meta'), 'card must not contain meta');
-    assert.ok(!cardHtml.includes('description'), 'card must not contain a description');
+    assert.ok(cardHtml.includes('<img'), 'card must contain an image');
     assert.ok(cardHtml.includes('<h3>'), 'card must contain a title');
+    assert.ok(cardHtml.includes('card-meta'), 'card must contain meta');
     assert.ok(cardHtml.includes('data-add='), 'card must contain an add button');
   }
+  assert.ok(html.includes('fonts.googleapis.com'), 'font stylesheet missing');
+  assert.ok(html.includes('hero-title'), 'hero missing');
 });
 
 test('no theme toggle anywhere in generated pages', () => {

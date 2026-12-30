@@ -33,22 +33,25 @@ this is a design and template overhaul only.
 - [x] **Spec + branch + draft PR** — commit 1, PR #8
 - [x] **Design system** — rewrite `docs/styles.css` (tokens, components, dark
   mode, responsive, animations)
-- [ ] **Templates** — `scripts/build.mjs`: page shell (fonts, responsive
+- [x] **Templates** — `scripts/build.mjs`: page shell (fonts, responsive
   header), hero, image cards, recipe hero overlay, list/empty states;
   regenerate `docs/*.html`
-- [ ] **Tests** — update `tests/build.test.cjs` for image cards (old
+- [x] **Tests** — update `tests/build.test.cjs` for image cards (old
   "no images in cards" assertions superseded by this redesign); full suite
   green
 - [ ] **Final** — verification checklist ticked, PR marked ready
 
 ## Verification checklist
 
-- [ ] `node scripts/build.mjs` regenerates all pages cleanly
-- [x] `node --test tests/*.test.cjs` passes (8/8, re-run after styles.css)
-- [ ] Generated index.html cards contain image + title + meta + add button
-- [ ] Recipe pages keep photo, h1, meta, description, add button
-- [ ] No theme toggle in output
-- [ ] Visual check in browser (mobile/desktop) — manual
+- [x] `node scripts/build.mjs` regenerates all pages cleanly
+- [x] `node --test tests/*.test.cjs` passes (8/8)
+- [x] Generated index.html cards contain image + title + meta + add button
+  (asserted in build.test.cjs; 5 cards = 5 recipes)
+- [x] Recipe pages keep photo, h1, meta, description, add button
+  (asserted in build.test.cjs)
+- [x] No theme toggle in output (asserted in build.test.cjs)
+- [ ] Visual check in browser (mobile/desktop) — manual (no headless
+  browser in sandbox)
 
 ## Log
 
@@ -60,4 +63,14 @@ this is a design and template overhaul only.
     timeline steps, gradient progress, animated checkboxes, staggered rise
     animations, hover gated by (hover: hover), reduced-motion support.
     Verified: 8/8 tests still pass (tests don't inspect CSS).
-  - Next: build.mjs templates + regenerated pages + test updates.
+  - Commit 3: build.mjs template overhaul — Google Fonts (Manrope +
+    Playfair Display) with preconnect, responsive glass header (mobile top
+    bar + bottom tabs, desktop nav), hero with gradient serif accent + stats,
+    image cards (glass time pill, overlapping add FAB, servings/ingredients
+    meta with Russian pluralization), recipe hero overlay with glass meta
+    pills, two-column desktop recipe layout with sticky ingredients + CTA,
+    timeline steps, restyled list/empty/redirect pages. Generated docs/*.html
+    regenerated. build.test.cjs updated: cards now assert image + title +
+    meta + add button (old minimal-card assertions superseded). Verified:
+    build clean, 8/8 tests pass.
+  - Next: final checklist + PR ready (manual visual check pending).

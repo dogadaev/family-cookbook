@@ -4,16 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Семейная кулинарная книга — Список покупок</title>
+  <meta name="description" content="Семейная кулинарная книга: любимые рецепты, меню и список покупок.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <nav class="nav">
-    <a href="index.html" class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-5z"/><path d="M3 11h18M9 7c0-1 .5-1.5 1-2M14 7c0-1 .5-1.5 1-2"/></svg></span>Семейная кулинарная книга</a>
-    <span class="nav-links">
-      <a href="index.html">Меню</a>
-      <a href="list.html" class="active">Список покупок <span class="badge"></span></a>
-    </span>
-  </nav>
+  <header class="nav">
+    <a href="index.html" class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-5z"/><path d="M3 11h18M9 7c0-1 .5-1.5 1-2M14 7c0-1 .5-1.5 1-2"/></svg></span><span class="brand-name">Семейная кулинарная книга</span></a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="index.html" class="nav-link nav-menu-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></a>
+      <a href="list.html" class="nav-link active" aria-label="Список покупок"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg><span>Список покупок</span><span class="badge"></span></a>
+    </nav>
+  </header>
   <main>
     <div class="list-layout">
       <header class="page-header">
@@ -40,12 +44,13 @@
 
       <div id="empty-state" class="empty-state" hidden>
         <div class="empty-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
-        <p>Список пуст.<br>Добавьте ингредиенты из рецепта в меню.</p>
+        <h2>Список пока пуст</h2>
+        <p>Добавьте ингредиенты из любого рецепта —<br>они появятся здесь.</p>
         <a href="index.html" class="btn btn-primary">Открыть меню</a>
       </div>
     </div>
   </main>
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" aria-label="Мобильная навигация">
     <a href="index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></a>
     <a href="list.html" class="active"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg><span>Список</span><span class="badge"></span></a>
   </nav>

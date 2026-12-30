@@ -4,20 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Семейная кулинарная книга — Меню</title>
+  <meta name="description" content="Семейная кулинарная книга: любимые рецепты, меню и список покупок.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <nav class="nav">
-    <a href="index.html" class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-5z"/><path d="M3 11h18M9 7c0-1 .5-1.5 1-2M14 7c0-1 .5-1.5 1-2"/></svg></span>Семейная кулинарная книга</a>
-    <span class="nav-links">
-      <a href="index.html" class="active">Меню</a>
-      <a href="list.html">Список покупок <span class="badge"></span></a>
-    </span>
-  </nav>
+  <header class="nav">
+    <a href="index.html" class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-5z"/><path d="M3 11h18M9 7c0-1 .5-1.5 1-2M14 7c0-1 .5-1.5 1-2"/></svg></span><span class="brand-name">Семейная кулинарная книга</span></a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="index.html" class="nav-link nav-menu-link active"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></a>
+      <a href="list.html" class="nav-link" aria-label="Список покупок"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg><span>Список покупок</span><span class="badge"></span></a>
+    </nav>
+  </header>
   <main>
-    <header class="page-header">
-      <h1>Семейное меню</h1>
-      <p>Выберите блюдо, чтобы увидеть рецепт, или сразу добавьте ингредиенты в список покупок.</p>
+    <header class="hero">
+      <p class="hero-overline">Домашняя кухня · проверенные рецепты</p>
+      <h1 class="hero-title">Семейное <em>меню</em></h1>
+      <p class="hero-sub">Выберите блюдо, чтобы увидеть рецепт, или добавьте все ингредиенты в список покупок одним касанием.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>5</strong><span>рецептов</span></div>
+        <div class="stat"><strong>4</strong><span>категории</span></div>
+      </div>
     </header>
     <nav class="chips" data-chips aria-label="Категории">
       <a href="#cat-soups" class="chip">Супы</a>
@@ -26,57 +35,119 @@
       <a href="#cat-breakfast" class="chip">Завтраки</a>
     </nav>
     <section class="category" id="cat-soups">
-      <h2>Супы</h2>
+      <div class="category-head">
+        <h2>Супы</h2>
+        <span class="category-count">1 рецепт</span>
+      </div>
       <div class="cards">
       <article class="card">
+        <div class="card-media">
+          <a href="recipe-borscht.html" class="card-media-link" tabindex="-1" aria-hidden="true">
+            <img src="img/borscht.jpg" alt="Борщ" loading="lazy" decoding="async">
+            <span class="card-time"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90 мин</span>
+          </a>
+          <button class="btn card-add" data-add="borscht" aria-label="Добавить ингредиенты: Борщ"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
+        </div>
         <div class="card-body">
           <h3><a href="recipe-borscht.html">Борщ</a></h3>
+          <div class="card-meta">
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>6 порций</span>
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg>9 ингредиентов</span>
+          </div>
         </div>
-        <button class="btn btn-secondary card-add" data-add="borscht" aria-label="Добавить ингредиенты: Борщ"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
       </article>
       </div>
     </section>
     <section class="category" id="cat-main">
-      <h2>Основные блюда</h2>
+      <div class="category-head">
+        <h2>Основные блюда</h2>
+        <span class="category-count">2 рецепта</span>
+      </div>
       <div class="cards">
       <article class="card">
+        <div class="card-media">
+          <a href="recipe-varenyky.html" class="card-media-link" tabindex="-1" aria-hidden="true">
+            <img src="img/varenyky.jpg" alt="Вареники с картошкой" loading="lazy" decoding="async">
+            <span class="card-time"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>120 мин</span>
+          </a>
+          <button class="btn card-add" data-add="varenyky" aria-label="Добавить ингредиенты: Вареники с картошкой"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
+        </div>
         <div class="card-body">
           <h3><a href="recipe-varenyky.html">Вареники с картошкой</a></h3>
+          <div class="card-meta">
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>4 порции</span>
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg>7 ингредиентов</span>
+          </div>
         </div>
-        <button class="btn btn-secondary card-add" data-add="varenyky" aria-label="Добавить ингредиенты: Вареники с картошкой"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
       </article>
       <article class="card">
+        <div class="card-media">
+          <a href="recipe-chicken-kiev.html" class="card-media-link" tabindex="-1" aria-hidden="true">
+            <img src="img/chicken-kiev.jpg" alt="Котлета по-киевски" loading="lazy" decoding="async">
+            <span class="card-time"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 мин</span>
+          </a>
+          <button class="btn card-add" data-add="chicken-kiev" aria-label="Добавить ингредиенты: Котлета по-киевски"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
+        </div>
         <div class="card-body">
           <h3><a href="recipe-chicken-kiev.html">Котлета по-киевски</a></h3>
+          <div class="card-meta">
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>4 порции</span>
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg>8 ингредиентов</span>
+          </div>
         </div>
-        <button class="btn btn-secondary card-add" data-add="chicken-kiev" aria-label="Добавить ингредиенты: Котлета по-киевски"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
       </article>
       </div>
     </section>
     <section class="category" id="cat-salads">
-      <h2>Салаты</h2>
+      <div class="category-head">
+        <h2>Салаты</h2>
+        <span class="category-count">1 рецепт</span>
+      </div>
       <div class="cards">
       <article class="card">
+        <div class="card-media">
+          <a href="recipe-olivier.html" class="card-media-link" tabindex="-1" aria-hidden="true">
+            <img src="img/olivier.jpg" alt="Салат «Оливье»" loading="lazy" decoding="async">
+            <span class="card-time"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 мин</span>
+          </a>
+          <button class="btn card-add" data-add="olivier" aria-label="Добавить ингредиенты: Салат «Оливье»"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
+        </div>
         <div class="card-body">
           <h3><a href="recipe-olivier.html">Салат «Оливье»</a></h3>
+          <div class="card-meta">
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>8 порций</span>
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg>7 ингредиентов</span>
+          </div>
         </div>
-        <button class="btn btn-secondary card-add" data-add="olivier" aria-label="Добавить ингредиенты: Салат «Оливье»"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
       </article>
       </div>
     </section>
     <section class="category" id="cat-breakfast">
-      <h2>Завтраки</h2>
+      <div class="category-head">
+        <h2>Завтраки</h2>
+        <span class="category-count">1 рецепт</span>
+      </div>
       <div class="cards">
       <article class="card">
+        <div class="card-media">
+          <a href="recipe-syrniki.html" class="card-media-link" tabindex="-1" aria-hidden="true">
+            <img src="img/syrniki.jpg" alt="Сырники" loading="lazy" decoding="async">
+            <span class="card-time"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 мин</span>
+          </a>
+          <button class="btn card-add" data-add="syrniki" aria-label="Добавить ингредиенты: Сырники"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
+        </div>
         <div class="card-body">
           <h3><a href="recipe-syrniki.html">Сырники</a></h3>
+          <div class="card-meta">
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>3 порции</span>
+            <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg>5 ингредиентов</span>
+          </div>
         </div>
-        <button class="btn btn-secondary card-add" data-add="syrniki" aria-label="Добавить ингредиенты: Сырники"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>В список</span></button>
       </article>
       </div>
     </section>
   </main>
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" aria-label="Мобильная навигация">
     <a href="index.html" class="active"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></a>
     <a href="list.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg><span>Список</span><span class="badge"></span></a>
   </nav>
