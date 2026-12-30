@@ -1,42 +1,57 @@
-# Minimal Cards: Title + Button Only — Progress Spec
+# UI Overhaul: Modern Look-Maxing Redesign — Progress Spec
 
-Branch: `vibe/title-button-cards-aecf11`
-PR: #6 (draft, updated on every push)
+Branch: `vibe/ui-overhaul-69986e`
+PR: draft, updated on every push
 
 Workflow: per `AGENTS.md`, every push includes an updated progress spec.
 
 ## Goal
 
-Make recipe cards very narrow so each card fits only the dish title and the
-add-to-list button. Remove the meta row (servings/time) and the description
-from menu cards; both stay on the individual recipe pages.
+Complete visual overhaul of the static demo (`docs/`): a modern, responsive,
+"looks-maxing" design. Structure, routes and domain logic stay unchanged —
+this is a design and template overhaul only.
+
+## Design direction
+
+- **Typography**: Manrope (UI/body) + Playfair Display italic (display
+  accents) via Google Fonts with system fallbacks; fluid clamp() type scale.
+- **Palette**: warm cream background, paprika-orange gradient accent, herb
+  green success states; matching warm dark mode via prefers-color-scheme.
+- **Index**: hero with gradient serif accent + stats, sticky glass chips,
+  image-rich recipe cards (glass time pill, overlapping add FAB, hover lift +
+  image zoom, staggered load animation).
+- **Recipe page**: full-width hero image with overlaid title/meta glass pills,
+  two-column desktop layout (sticky ingredients card + CTA), timeline steps.
+- **Shopping list**: gradient progress bar with big percent, quantity pills,
+  animated round checkboxes, tilted empty-state icon.
+- **Responsive**: mobile top bar + bottom tab bar, desktop top nav; single
+  column → two columns at 900px; hover styles gated by (hover: hover);
+  prefers-reduced-motion respected.
 
 ## Tasks
 
-- [x] **Card template** — `scripts/build.mjs`: card keeps only `<h3>` title
-  link and the round add button; `.card-meta` and `.description` removed
-- [x] **Very narrow grid** — `docs/styles.css`: cards grid now uses
-  `repeat(auto-fill, minmax(160px, 1fr))` at all widths (replaces fixed
-  1/3/4/5 columns); card padding 8px 10px, gap 8px; unused `.card-meta` /
-  `.card-body .description` styles pruned
-- [x] **Tests** — existing build test extended: cards contain no meta, no
-  description, no images, but do contain title + add button; recipe-page test
-  now also asserts meta + description are still present there
-- [x] **Rebuild + verify** — done, see checklist
+- [x] **Spec + branch + draft PR** — this commit
+- [ ] **Design system** — rewrite `docs/styles.css` (tokens, components, dark
+  mode, responsive, animations)
+- [ ] **Templates** — `scripts/build.mjs`: page shell (fonts, responsive
+  header), hero, image cards, recipe hero overlay, list/empty states;
+  regenerate `docs/*.html`
+- [ ] **Tests** — update `tests/build.test.cjs` for image cards (old
+  "no images in cards" assertions superseded by this redesign); full suite
+  green
+- [ ] **Final** — verification checklist ticked, PR marked ready
 
 ## Verification checklist
 
-- [x] `node scripts/build.mjs` generates all pages cleanly
-- [x] `node --test tests/*.test.cjs` passes (8/8)
-- [x] No `card-meta` / `description` inside cards on index.html (grepped: 0 matches)
-- [x] Recipe pages still show meta + description (grepped, asserted in tests)
-- [ ] Visual check in browser (mobile/desktop)
+- [ ] `node scripts/build.mjs` regenerates all pages cleanly
+- [ ] `node --test tests/*.test.cjs` passes (8/8)
+- [ ] Generated index.html cards contain image + title + meta + add button
+- [ ] Recipe pages keep photo, h1, meta, description, add button
+- [ ] No theme toggle in output
+- [ ] Visual check in browser (mobile/desktop) — manual
 
 ## Log
 
 - **Session 1 (this)**:
-  - Commit 1: spec + draft PR #6 opened immediately.
-  - Commit 2: full implementation — card template stripped to title + button,
-    styles.css narrow auto-fill grid (minmax 160px) + pruned unused styles,
-    tests extended (still 8 total). Build clean, 8/8 tests pass, greps
-    verified. Only remaining: manual visual check in browser.
+  - Commit 1: spec + branch `vibe/ui-overhaul-69986e` + draft PR opened.
+  - Next: styles.css design system rewrite.
