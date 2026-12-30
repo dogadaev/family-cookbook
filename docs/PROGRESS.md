@@ -8,10 +8,10 @@ Workflow: per `AGENTS.md`, every push includes an updated progress spec.
 ## Goal
 
 Category chips on the menu page must work as **filters**, not scroll anchors.
-Today chips are `<a href="#cat-...">` links and `FCApp.initScrollSpy()` only
-highlights the chip of the section currently scrolled into view. Required
-behavior: clicking a chip shows only that category's recipes; a "Все" (All)
-chip clears the filter and shows every category again.
+Previously chips were `<a href="#cat-...">` links and `FCApp.initScrollSpy()`
+only highlighted the chip of the section currently scrolled into view. Now:
+clicking a chip shows only that category's recipes; a "Все" (All) chip clears
+the filter and shows every category again.
 
 ## Tasks
 
@@ -25,20 +25,21 @@ chip clears the filter and shows every category again.
 - [x] **Styles** — `docs/styles.css`: pruned now-unused `scroll-margin-top`
   on `.category` (anchor scrolling is gone); chip styles work on `<button>`
   via the existing reset + `.chip` class
-- [ ] **Tests** — `tests/build.test.cjs` extended: index.html has an
-  all-chip and one filter chip per category, filter init is wired, and a
-  behavior test clicks chips against a fake DOM to assert section visibility
-- [ ] **Rebuild + verify** — done, see checklist
+- [x] **Tests** — `tests/build.test.cjs` extended (2 new tests, 10 total):
+  chips HTML contract (All + one per category, buttons not anchors, wired to
+  sections, filter init present, no scroll-spy) + behavior test clicking chips
+  against a fake DOM asserting section visibility and active states
+- [x] **Rebuild + verify** — done, see checklist
 
 ## Verification checklist
 
 - [x] `node scripts/build.mjs` generates all pages cleanly
-- [x] `node --test tests/*.test.cjs` passes (8/8 existing; new tests pending)
+- [x] `node --test tests/*.test.cjs` passes (10/10)
 - [x] Chips in index.html are `data-filter` buttons incl. `data-filter="all"`
-  (grepped: Все/soups/main/salads/breakfast)
-- [x] No `initScrollSpy` / `IntersectionObserver` left in generated pages,
-  `docs/js/app.js` or `scripts/` (grepped; only this spec mentions them)
-- [ ] New filter tests added and passing
+  (asserted in test)
+- [x] No `initScrollSpy` / `IntersectionObserver` / `href="#cat-` left in
+  generated pages, `docs/js/` or `scripts/` (grepped: none)
+- [x] Filter behavior verified by fake-DOM click test (soups/main/All)
 - [ ] Manual browser check: clicking a chip filters, "Все" resets
 
 ## Log
@@ -49,5 +50,9 @@ chip clears the filter and shows every category again.
     "Все" all-chip (active by default), init switched to
     `FCApp.initCategoryFilter()`; app.js scroll-spy replaced with click-based
     filtering (`.active` on chips, `hidden` on sections); styles.css pruned
-    `scroll-margin-top`. Rebuilt docs, build clean, existing 8/8 tests pass,
-    greps verified. Next: new tests + final verification.
+    `scroll-margin-top`. Rebuilt docs, build clean, existing 8/8 tests pass.
+  - Commit 3: tests — chips HTML contract test + fake-DOM behavior test
+    (click soups → only soups visible; click main → only main; click All →
+    all visible, All active). Full run 10/10 pass, build clean, greps clean.
+    Only remaining: manual visual check in browser; PR stays draft until then
+    per `AGENTS.md`.
