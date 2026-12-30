@@ -37,7 +37,6 @@
   --glass: rgba(250, 246, 239, 0.85);
   --glass-strong: rgba(250, 246, 239, 0.94);
   --overlay: linear-gradient(180deg, rgba(24, 15, 6, 0) 30%, rgba(24, 15, 6, 0.85) 100%);
-  --image-pill: rgba(24, 15, 6, 0.55);
   --hero-glow: radial-gradient(420px 220px at 12% 0%, rgba(255, 169, 77, 0.20), transparent 70%),
     radial-gradient(380px 240px at 88% 8%, rgba(232, 89, 12, 0.10), transparent 70%);
 
@@ -93,7 +92,6 @@
     --glass: rgba(22, 17, 11, 0.85);
     --glass-strong: rgba(22, 17, 11, 0.94);
     --overlay: linear-gradient(180deg, rgba(10, 6, 2, 0) 30%, rgba(10, 6, 2, 0.88) 100%);
-    --image-pill: rgba(10, 6, 2, 0.6);
     --hero-glow: radial-gradient(420px 220px at 12% 0%, rgba(255, 169, 77, 0.12), transparent 70%),
       radial-gradient(380px 240px at 88% 8%, rgba(255, 146, 43, 0.08), transparent 70%);
 
@@ -621,26 +619,30 @@ main {
   }
 }
 
-/* ---------- Recipe cards (image-first) ---------- */
+/* ---------- Recipe cards (minimal: title + add button only) ---------- */
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
 }
 
 @media (min-width: 720px) {
   .cards {
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 20px;
+    gap: 16px;
   }
 }
 
 .card {
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 12px 12px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out), border-color 240ms ease;
   animation: rise 550ms var(--ease-out) backwards;
@@ -654,76 +656,57 @@ main {
 
 @media (hover: hover) {
   .card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
     border-color: var(--border-strong);
   }
 }
 
-.card-media {
-  position: relative;
+.card-body {
+  min-width: 0;
 }
 
-.card-media-link {
-  display: block;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+.card-body h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.card-media img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: transform 500ms var(--ease-out);
+.card-body h3 a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color var(--speed) ease;
 }
 
 @media (hover: hover) {
-  .card:hover .card-media img {
-    transform: scale(1.07);
+  .card-body h3 a:hover {
+    color: var(--accent-strong);
   }
 }
 
-.card-time {
-  position: absolute;
-  top: 10px;
-  left: 10px;
+.card-add {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: var(--radius-full);
-  background: var(--image-pill);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 11.5px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.card-time svg {
-  width: 13px;
-  height: 13px;
-}
-
-.card-add {
-  position: absolute;
-  right: 12px;
-  bottom: -19px;
-  width: 46px;
-  height: 46px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border-radius: var(--radius-full);
   background: var(--gradient-accent);
   color: var(--on-accent);
-  border: 3px solid var(--surface);
   box-shadow: var(--shadow-accent);
   transition: transform var(--speed) var(--ease-spring), box-shadow var(--speed) ease, background 200ms ease;
 }
 
 .card-add svg {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
 }
 
 .card-add span {
@@ -745,50 +728,6 @@ main {
   color: var(--on-green);
   transform: none;
   pointer-events: none;
-}
-
-.card-body {
-  padding: 28px 14px 14px;
-}
-
-.card-body h3 {
-  margin: 0 0 7px;
-  font-size: 15.5px;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-}
-
-.card-body h3 a {
-  color: var(--text);
-  text-decoration: none;
-  transition: color var(--speed) ease;
-}
-
-@media (hover: hover) {
-  .card-body h3 a:hover {
-    color: var(--accent-strong);
-  }
-}
-
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.card-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.card-meta svg {
-  width: 14px;
-  height: 14px;
 }
 
 /* ---------- Buttons ---------- */

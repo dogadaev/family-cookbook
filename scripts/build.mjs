@@ -115,24 +115,13 @@ const CATEGORY_SLUGS = {
 const slug = (category) => CATEGORY_SLUGS[category] || 'cat';
 
 const servingsLabel = (n) => `${n} ${plural(n, ['порция', 'порции', 'порций'])}`;
-const ingredientsLabel = (n) => `${n} ${plural(n, ['ингредиент', 'ингредиента', 'ингредиентов'])}`;
 const recipesLabel = (n) => `${n} ${plural(n, ['рецепт', 'рецепта', 'рецептов'])}`;
 
 const card = (recipe) => `      <article class="card">
-        <div class="card-media">
-          <a href="recipe-${esc(recipe.id)}.html" class="card-media-link" tabindex="-1" aria-hidden="true">
-            <img src="${esc(recipe.image)}" alt="${esc(recipe.name)}" loading="lazy" decoding="async">
-            <span class="card-time">${icons.clock}${recipe.timeMinutes} мин</span>
-          </a>
-          <button class="btn card-add" data-add="${esc(recipe.id)}" aria-label="Добавить ингредиенты: ${esc(recipe.name)}">${icons.plus}<span>В список</span></button>
-        </div>
         <div class="card-body">
           <h3><a href="recipe-${esc(recipe.id)}.html">${esc(recipe.name)}</a></h3>
-          <div class="card-meta">
-            <span>${icons.servings}${servingsLabel(recipe.servings)}</span>
-            <span>${icons.list}${ingredientsLabel(recipe.ingredients.length)}</span>
-          </div>
         </div>
+        <button class="card-add" data-add="${esc(recipe.id)}" aria-label="Добавить ингредиенты: ${esc(recipe.name)}">${icons.plus}<span>В список</span></button>
       </article>`;
 
 const categories = [...new Set(recipes.map((recipe) => recipe.category))];
