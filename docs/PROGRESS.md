@@ -30,8 +30,8 @@ this is a design and template overhaul only.
 
 ## Tasks
 
-- [x] **Spec + branch + draft PR** — this commit
-- [ ] **Design system** — rewrite `docs/styles.css` (tokens, components, dark
+- [x] **Spec + branch + draft PR** — commit 1, PR #8
+- [x] **Design system** — rewrite `docs/styles.css` (tokens, components, dark
   mode, responsive, animations)
 - [ ] **Templates** — `scripts/build.mjs`: page shell (fonts, responsive
   header), hero, image cards, recipe hero overlay, list/empty states;
@@ -44,7 +44,7 @@ this is a design and template overhaul only.
 ## Verification checklist
 
 - [ ] `node scripts/build.mjs` regenerates all pages cleanly
-- [ ] `node --test tests/*.test.cjs` passes (8/8)
+- [x] `node --test tests/*.test.cjs` passes (8/8, re-run after styles.css)
 - [ ] Generated index.html cards contain image + title + meta + add button
 - [ ] Recipe pages keep photo, h1, meta, description, add button
 - [ ] No theme toggle in output
@@ -53,5 +53,11 @@ this is a design and template overhaul only.
 ## Log
 
 - **Session 1 (this)**:
-  - Commit 1: spec + branch `vibe/ui-overhaul-69986e` + draft PR opened.
-  - Next: styles.css design system rewrite.
+  - Commit 1: spec + branch `vibe/ui-overhaul-69986e` + draft PR #8 opened.
+  - Commit 2: full `docs/styles.css` design system rewrite — warm cream /
+    paprika gradient tokens + dark mode, Manrope/Playfair type scale, glass
+    nav + chips, image cards with overlapping add FAB, recipe hero overlay,
+    timeline steps, gradient progress, animated checkboxes, staggered rise
+    animations, hover gated by (hover: hover), reduced-motion support.
+    Verified: 8/8 tests still pass (tests don't inspect CSS).
+  - Next: build.mjs templates + regenerated pages + test updates.
