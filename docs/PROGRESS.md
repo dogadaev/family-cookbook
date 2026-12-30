@@ -18,8 +18,8 @@ this is a design and template overhaul only.
 - **Palette**: warm cream background, paprika-orange gradient accent, herb
   green success states; matching warm dark mode via prefers-color-scheme.
 - **Index**: hero with gradient serif accent + stats, sticky glass chips,
-  image-rich recipe cards (glass time pill, overlapping add FAB, hover lift +
-  image zoom, staggered load animation).
+  **minimal recipe cards (title + round add button only — per user feedback;
+  photos stay on recipe pages only)**, hover lift, staggered load animation.
 - **Recipe page**: full-width hero image with overlaid title/meta glass pills,
   two-column desktop layout (sticky ingredients card + CTA), timeline steps.
 - **Shopping list**: gradient progress bar with big percent, quantity pills,
@@ -49,6 +49,10 @@ this is a design and template overhaul only.
 - [x] **Merge origin/main (PR #7 category filters)** — conflicts resolved
   keeping both intents: new design + filter chips/init/tests; scroll-margin
   prune kept
+- [x] **Card revision (user feedback)** — menu cards back to minimal:
+  title + add button only, no image/meta/description; recipe pages keep
+  hero photos; unused card-media/card-time/card-meta styles and
+  --image-pill token pruned; menu test asserts minimal cards
 - [ ] **Final** — verification checklist ticked, PR marked ready
 
 ## Verification checklist
@@ -56,8 +60,9 @@ this is a design and template overhaul only.
 - [x] `node scripts/build.mjs` regenerates all pages cleanly (re-run after merge)
 - [x] `node --test tests/*.test.cjs` passes (10/10 after merge: 8 overhaul +
   2 filter tests from PR #7)
-- [x] Generated index.html cards contain image + title + meta + add button
-  (asserted in build.test.cjs; 5 cards = 5 recipes)
+- [x] Generated index.html cards are minimal: title + add button, no image,
+  no meta, no description (asserted in build.test.cjs; 5 cards = 5 recipes;
+  0 `<img>` on index)
 - [x] Recipe pages keep photo, h1, meta, description, add button
   (asserted in build.test.cjs)
 - [x] No theme toggle in output (asserted in build.test.cjs)
@@ -82,3 +87,11 @@ this is a design and template overhaul only.
     scroll-margin per PR #7) and PROGRESS.md (this file). Auto-merged
     build.mjs/tests/app.js inspected and confirmed semantically correct:
     filter chips + initCategoryFilter + both test sets present.
+  - Commit 5: user feedback — menu cards must stay minimal (title + button
+    only). Card template stripped of image/time pill/meta; styles.css card
+    block rewritten as compact flex row with round gradient add button
+    (hover rotate, green check when added); unused image-card styles and
+    --image-pill token pruned; unused ingredientsLabel helper removed;
+    menu test reverted to minimal-card assertions (hero/fonts assertions
+    kept). Recipe pages unchanged (hero photos stay). Verified: build
+    clean, 10/10 tests pass, 0 images on index.html.
