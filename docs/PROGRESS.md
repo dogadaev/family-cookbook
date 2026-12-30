@@ -1,68 +1,51 @@
-# Flagship UI Rebuild — Progress Spec
+# Russian UI + Narrow Cards + No Theme Toggle — Progress Spec
 
-Branch: `vibe/flagship-ui-935039`
+Branch: `vibe/russian-narrow-cards-b3fb6d`
+PR: #5 (draft, updated on every push)
 
 Workflow: per `AGENTS.md`, every push includes an updated progress spec.
 
 ## Goal
 
-The user reports the UI is broken and dated. Rebuild it as a modern, compact,
-snappy flagship interface, and fix the underlying fragility that caused the
-breakage.
+1. Translate the entire demo UI and recipe data into Russian.
+2. Make recipe cards significantly narrower (text-only, no photos on menu).
+3. Images appear only on the individual recipe page.
+4. Remove the theme toggle button (light/dark follows `prefers-color-scheme` only).
+5. Make the test suite less heavy.
 
-## Breakage fixes
+## Tasks
 
-- [x] **`[hidden]` overridden by `display: flex`** — `.list-actions` set
-  `display: flex`, which beat the UA `[hidden]` rule, so "Clear checked" /
-  "Clear all" rendered on an empty list. Fixed with a global
-  `[hidden] { display: none !important; }` reset rule.
-- [x] **Fragile icons** — SVGs had no inline size/fill/stroke attributes, so a
-  stale or missing stylesheet rendered them as giant black shapes. Every icon
-  now carries inline `width`/`height`/`fill="none"`/`stroke="currentColor"`.
-- [x] **Hand-edited HTML drifting from templates** — `list.html` and
-  `recipe.html` were static files with a duplicated shell. All pages (menu,
-  recipe pages, list, redirect) are now generated from one shell in
-  `scripts/build.mjs`.
-- [x] **Emoji branding** — 🍲 brand mark and 🛒 empty state replaced with
-  inline SVG icons.
-
-## Design targets
-
-- [x] **Compact horizontal recipe cards on mobile** — 92px thumbnail, title,
-  meta, 2-line description, round add button; vertical photo grid on desktop
-- [x] **Sticky category chips with scroll-spy** on the menu page
-- [x] **Modern token system** — warm neutrals, deep green accent, hairline
-  borders, layered subtle shadows, `color-scheme`, dark mode with manual
-  toggle persisted in localStorage
-- [x] **Compact recipe page** — divider-row ingredients in one card, meta
-  chips, sticky CTA above the tab bar, tighter steps
-- [x] **Shopping list** — single-card divided rows, round checkboxes, progress
-  summary, SVG empty state, actions hidden when empty
-- [x] **Snappy** — 140ms transitions, `:active` press feedback, smooth anchor
-  scrolling, `prefers-reduced-motion` guard, lazy + async-decoding images,
-  backdrop-blur nav bars
-- [x] **Safe-area padding** — bottom nav and sticky CTA respect
-  `env(safe-area-inset-bottom)`
+- [x] **Russian translation** — `docs/js/data.js` (names, categories, descriptions,
+  ingredients, steps, units) and all UI strings in `scripts/build.mjs`; `lang="ru"`
+- [x] **Narrower cards, no menu images** — cards are compact text-only rows;
+  grid went from 2–3 columns to 3/4/5 columns (720/1000/1280px); photos only on
+  `recipe-<id>.html` pages. Category slugs use an explicit map (Cyrillic-safe).
+- [x] **Remove theme toggle** — button dropped from nav/bottom-nav, theme logic
+  removed from `app.js`, `data-theme` override CSS and inline init script removed;
+  dark mode is now automatic via `prefers-color-scheme` only
+- [x] **Lighter tests** — 14 → 8 tests; new assertions: cards contain no `<img>`,
+  no theme toggle in any generated page
+- [x] **Rebuild + verify** — done, see checklist
 
 ## Verification checklist
 
 - [x] `node scripts/build.mjs` generates all pages cleanly
-- [x] `node --test tests/*.test.cjs` passes (14/14)
-- [ ] Playwright: no JS errors, no horizontal overflow at 390px and 1280px
-- [ ] Flow: add ingredients from menu → badge updates → list shows items →
-  check off → progress updates → clear checked/all
-- [ ] Empty list: actions and summary hidden, SVG empty state visible
-- [ ] Theme toggle works and persists across page loads
-- [ ] Screenshots reviewed: mobile/desktop × light/dark, all page types
+- [x] `node --test tests/*.test.cjs` passes (8/8)
+- [x] No `data-theme-toggle` / `fc-theme` / sun/moon icons anywhere (grepped)
+- [x] No `<img>` inside cards on index.html (0 matches); hero image present on recipe pages
+- [x] All visible strings are Russian (`lang="ru"`, headings checked)
+- [ ] Visual check in browser (mobile/desktop)
 
 ## Log
 
-- **Session 1 (lost)**: first modern UI pass, crashed before saving.
-- **Session 2**: rebuilt and merged modern-ui PR (#3); user reports the result
-  is still broken and dated.
-- **Session 3 (this)**: flagship rebuild from clean `main`.
-  - Commit 1: new `scripts/build.mjs` (single shell, inline-sized SVG icons,
-    generated list/redirect pages, category chips), new `docs/styles.css`
-    (flagship token system, compact cards, `[hidden]` fix), `js/app.js`
-    scroll-spy, regenerated pages, this spec. Build clean, 14/14 node tests
-    pass. Visual verification in progress.
+- **Session 1 (this)**:
+  - Commit 1: spec + draft PR #5 opened immediately.
+  - Commit 3: `AGENTS.md` updated per user request — new rule 5 (draft PR at
+    task start, description updated after every push) and a new "Keep tests
+    light" section (small fast suite, prune redundant tests, no heavy E2E
+    infrastructure).
+  - Commit 2: full implementation — Russian `data.js`, rewritten
+    `build.mjs` (Russian UI, no theme toggle, no card images, Cyrillic-safe
+    category slugs), trimmed `app.js` (theme logic removed), `styles.css`
+    (narrower text-only cards 3/4/5 columns, theme styles removed, automatic
+    dark mode only), tests trimmed 14 → 8. Build clean, 8/8 tests pass.

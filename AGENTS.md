@@ -20,7 +20,12 @@ Rules:
    counts), so the remote history alone tells the story of the task.
 4. **Push to the task branch only** (`vibe/<slug>-<suffix>`). Never push to
    `main` directly.
-5. If a session dies, the next session resumes from the last push: read
+5. **Open the PR at task start, not at the end.** As soon as the branch and
+   the first spec commit are pushed, open a **draft** PR. Update its
+   description after every push so it always mirrors `docs/PROGRESS.md`:
+   current state, what is verified, what is next. Mark it ready for review
+   only when the spec's verification checklist is fully ticked.
+6. If a session dies, the next session resumes from the last push: read
    `docs/PROGRESS.md` and the branch history to reconstruct state.
 
 ## Verify before committing
@@ -33,3 +38,17 @@ cd app/api && python3 -m unittest test_logic test_api   # API tests (if app/ cha
 
 Do not mark a spec item as verified until the corresponding check has actually
 run and passed.
+
+## Keep tests light
+
+The test suite must stay **small and fast** — the verification phase is a
+smoke check, not an exhaustive audit. Guidelines:
+
+- A handful of essential assertions per area is enough. Prefer extending
+  existing test files over creating new ones.
+- Test behavior the user asked for (e.g. "cards have no images", "no theme
+  toggle in output") rather than incidental implementation details.
+- When a change makes tests redundant, **prune them** in the same commit
+  instead of letting the suite grow monotonically.
+- If a full browser/E2E pass is needed, do it once manually before marking
+  the PR ready — do not add heavy automated E2E infrastructure.

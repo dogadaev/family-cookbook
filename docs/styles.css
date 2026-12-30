@@ -1,7 +1,7 @@
 /* ============================================================
    Family Cookbook — flagship design system
-   Mobile-first, compact, snappy. Dark mode via prefers-color-scheme
-   with a manual override persisted in localStorage (data-theme).
+   Mobile-first, compact, snappy. Dark mode follows
+   prefers-color-scheme automatically (no manual toggle).
    ============================================================ */
 
 :root {
@@ -34,7 +34,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root {
     color-scheme: dark;
     --accent: #4cc381;
     --accent-strong: #7ad6a4;
@@ -52,25 +52,6 @@
     --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
     --shadow-lg: 0 16px 32px -12px rgba(0, 0, 0, 0.6);
   }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --accent: #4cc381;
-  --accent-strong: #7ad6a4;
-  --accent-soft: #1c3527;
-  --on-accent: #0d2013;
-  --background: #131210;
-  --surface: #1d1b18;
-  --surface-raised: #26231e;
-  --text: #f0ede6;
-  --text-secondary: #b7b0a2;
-  --muted: #8f8776;
-  --border: #2c2823;
-  --border-strong: #3d372e;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 16px 32px -12px rgba(0, 0, 0, 0.6);
 }
 
 /* ---------- Reset ---------- */
@@ -235,8 +216,7 @@ button {
   height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
 }
 
-.bottom-nav a,
-.bottom-nav button {
+.bottom-nav a {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -251,8 +231,7 @@ button {
   transition: color var(--speed) ease;
 }
 
-.bottom-nav a svg,
-.bottom-nav button svg {
+.bottom-nav a svg {
   width: 22px;
   height: 22px;
   stroke-width: 1.8;
@@ -262,21 +241,9 @@ button {
   color: var(--accent-strong);
 }
 
-.bottom-nav a:active,
-.bottom-nav button:active {
+.bottom-nav a:active {
   opacity: 0.7;
 }
-
-.bottom-nav button .icon-sun { display: none; }
-.bottom-nav button .icon-moon { display: block; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .bottom-nav button .icon-sun { display: block; }
-  :root:not([data-theme='light']) .bottom-nav button .icon-moon { display: none; }
-}
-
-:root[data-theme='dark'] .bottom-nav button .icon-sun { display: block; }
-:root[data-theme='dark'] .bottom-nav button .icon-moon { display: none; }
 
 .bottom-nav .badge {
   position: absolute;
@@ -310,40 +277,6 @@ button {
 .badge:empty {
   display: none;
 }
-
-/* ---------- Theme toggle ---------- */
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-full);
-  color: var(--text-secondary);
-  transition: background var(--speed) ease, color var(--speed) ease;
-}
-
-.theme-toggle:hover {
-  background: var(--accent-soft);
-  color: var(--text);
-}
-
-.theme-toggle svg {
-  width: 19px;
-  height: 19px;
-}
-
-.theme-toggle .icon-sun { display: none; }
-.theme-toggle .icon-moon { display: block; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .theme-toggle .icon-sun { display: block; }
-  :root:not([data-theme='light']) .theme-toggle .icon-moon { display: none; }
-}
-
-:root[data-theme='dark'] .theme-toggle .icon-sun { display: block; }
-:root[data-theme='dark'] .theme-toggle .icon-moon { display: none; }
 
 /* ---------- Layout ---------- */
 
@@ -470,65 +403,50 @@ main {
   background: var(--border);
 }
 
-/* ---------- Recipe cards ---------- */
+/* ---------- Recipe cards (text-only, narrow) ---------- */
 
 .cards {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 
 @media (min-width: 720px) {
   .cards {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
   }
 }
 
 @media (min-width: 1000px) {
   .cards {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
-/* Mobile: compact horizontal card — thumbnail left, content right,
-   round add button on the far right. */
+@media (min-width: 1280px) {
+  .cards {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Compact text-only card: content left, round add button right. */
 .card {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 10px;
+  gap: 10px;
+  padding: 10px 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--speed) ease, border-color var(--speed) ease, transform var(--speed) ease;
+  transition: box-shadow var(--speed) ease, border-color var(--speed) ease;
 }
 
 .card:hover {
   box-shadow: var(--shadow-md);
   border-color: var(--border-strong);
-}
-
-.card-image {
-  display: block;
-  width: 92px;
-  height: 92px;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--border);
-}
-
-.card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 200ms ease;
-}
-
-.card:hover .card-image img {
-  transform: scale(1.05);
 }
 
 .card-body {
@@ -540,7 +458,7 @@ main {
 
 .card-body h3 {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -559,8 +477,8 @@ main {
 .card-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 12.5px;
+  gap: 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -577,50 +495,12 @@ main {
 
 .card-body .description {
   margin: 0;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-/* Desktop: vertical grid card with a wide photo. */
-@media (min-width: 720px) {
-  .card {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .card:hover {
-    transform: translateY(-2px);
-  }
-
-  .card-image {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border-radius: 0;
-  }
-
-  .card-body {
-    padding: 12px 16px 14px;
-    gap: 5px;
-    flex: 1;
-  }
-
-  .card-body h3 {
-    font-size: 17px;
-    white-space: normal;
-  }
-
-  .card-body .description {
-    font-size: 13.5px;
-  }
 }
 
 /* ---------- Buttons ---------- */
@@ -688,18 +568,18 @@ main {
   pointer-events: none;
 }
 
-/* Card add button: round and icon-only on mobile, full-width on desktop. */
+/* Card add button: round and icon-only. */
 .card-add {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border-radius: var(--radius-full);
   flex-shrink: 0;
 }
 
 .card-add svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 .card-add span {
@@ -709,19 +589,6 @@ main {
 .card-add.added {
   background: var(--accent);
   color: var(--on-accent);
-}
-
-@media (min-width: 720px) {
-  .card-add {
-    width: auto;
-    height: auto;
-    margin: 0 16px 14px;
-    padding: 9px 16px;
-  }
-
-  .card-add span {
-    display: inline;
-  }
 }
 
 /* ---------- Recipe detail page ---------- */

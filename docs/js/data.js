@@ -7,127 +7,127 @@
     recipes: [
       {
         id: 'borscht',
-        name: 'Borscht',
-        category: 'Soups',
+        name: 'Борщ',
+        category: 'Супы',
         image: 'img/borscht.jpg',
-        description: 'The family classic: beetroot soup with beef, cabbage and a spoon of sour cream.',
+        description: 'Семейная классика: свекольный суп с говядиной, капустой и ложкой сметаны.',
         servings: 6,
         timeMinutes: 90,
         ingredients: [
-          { name: 'Beef', quantity: 500, unit: 'g' },
-          { name: 'Beetroot', quantity: 2, unit: 'pcs' },
-          { name: 'Potatoes', quantity: 4, unit: 'pcs' },
-          { name: 'Cabbage', quantity: 300, unit: 'g' },
-          { name: 'Carrot', quantity: 1, unit: 'pcs' },
-          { name: 'Onion', quantity: 1, unit: 'pcs' },
-          { name: 'Tomato paste', quantity: 2, unit: 'tbsp' },
-          { name: 'Garlic', quantity: 2, unit: 'cloves' },
-          { name: 'Sour cream', quantity: 100, unit: 'g' }
+          { name: 'Говядина', quantity: 500, unit: 'г' },
+          { name: 'Свёкла', quantity: 2, unit: 'шт' },
+          { name: 'Картофель', quantity: 4, unit: 'шт' },
+          { name: 'Капуста', quantity: 300, unit: 'г' },
+          { name: 'Морковь', quantity: 1, unit: 'шт' },
+          { name: 'Лук', quantity: 1, unit: 'шт' },
+          { name: 'Томатная паста', quantity: 2, unit: 'ст. л.' },
+          { name: 'Чеснок', quantity: 2, unit: 'зуб.' },
+          { name: 'Сметана', quantity: 100, unit: 'г' }
         ],
         steps: [
-          'Simmer the beef in 3 l of salted water for 60 minutes, skimming the foam.',
-          'Add diced potatoes and shredded cabbage, cook 15 minutes.',
-          'Sauté grated beetroot, carrot and onion with tomato paste in oil for 10 minutes.',
-          'Add the sauté to the pot with crushed garlic, simmer 10 more minutes.',
-          'Rest 20 minutes off the heat. Serve with sour cream and fresh dill.'
+          'Варите говядину в 3 л подсоленной воды 60 минут, снимая пену.',
+          'Добавьте нарезанный картофель и нашинкованную капусту, варите 15 минут.',
+          'Обжарьте тёртую свёклу, морковь и лук с томатной пастой на масле 10 минут.',
+          'Переложите зажарку в кастрюлю с давленым чесноком, томите ещё 10 минут.',
+          'Дайте настояться 20 минут без огня. Подавайте со сметаной и свежим укропом.'
         ]
       },
       {
         id: 'varenyky',
-        name: 'Varenyky with potatoes',
-        category: 'Main dishes',
+        name: 'Вареники с картошкой',
+        category: 'Основные блюда',
         image: 'img/varenyky.jpg',
-        description: 'Hand-folded dumplings with potato and onion filling, served with butter and sour cream.',
+        description: 'Лепленные вручную вареники с картофельно-луковой начинкой, с маслом и сметаной.',
         servings: 4,
         timeMinutes: 120,
         ingredients: [
-          { name: 'Flour', quantity: 500, unit: 'g' },
-          { name: 'Potatoes', quantity: 1, unit: 'kg' },
-          { name: 'Onion', quantity: 2, unit: 'pcs' },
-          { name: 'Butter', quantity: 100, unit: 'g' },
-          { name: 'Sour cream', quantity: 200, unit: 'g' },
-          { name: 'Salt', quantity: 1, unit: 'tsp' },
-          { name: 'Egg', quantity: 1, unit: 'pcs' }
+          { name: 'Мука', quantity: 500, unit: 'г' },
+          { name: 'Картофель', quantity: 1, unit: 'кг' },
+          { name: 'Лук', quantity: 2, unit: 'шт' },
+          { name: 'Масло сливочное', quantity: 100, unit: 'г' },
+          { name: 'Сметана', quantity: 200, unit: 'г' },
+          { name: 'Соль', quantity: 1, unit: 'ч. л.' },
+          { name: 'Яйцо', quantity: 1, unit: 'шт' }
         ],
         steps: [
-          'Boil the potatoes, mash with one sautéed onion and salt. Cool the filling.',
-          'Knead flour, egg, salt and 250 ml warm water into a soft dough. Rest 30 minutes.',
-          'Roll the dough thin, cut circles, fill and pinch the edges closed.',
-          'Boil in salted water until they float, then 2 more minutes.',
-          'Toss with butter and the second onion, fried golden. Serve with sour cream.'
+          'Отварите картофель, разомните с одной обжаренной луковицей и солью. Остудите начинку.',
+          'Замесите муку, яйцо, соль и 250 мл тёплой воды в мягкое тесто. Дайте отдохнуть 30 минут.',
+          'Раскатайте тесто тонко, вырежьте кружки, выложите начинку и защипните края.',
+          'Варите в подсоленной воде до всплытия, затем ещё 2 минуты.',
+          'Перемешайте с маслом и второй луковицей, жаренной до золотистого цвета. Подавайте со сметаной.'
         ]
       },
       {
         id: 'chicken-kiev',
-        name: 'Chicken Kiev',
-        category: 'Main dishes',
+        name: 'Котлета по-киевски',
+        category: 'Основные блюда',
         image: 'img/chicken-kiev.jpg',
-        description: 'Breaded chicken fillet with garlic-herb butter that melts out on the first cut.',
+        description: 'Куриное филе в панировке с чесночно-зелёным маслом, которое вытекает при первом надрезе.',
         servings: 4,
         timeMinutes: 45,
         ingredients: [
-          { name: 'Chicken fillet', quantity: 4, unit: 'pcs' },
-          { name: 'Butter', quantity: 150, unit: 'g' },
-          { name: 'Dill', quantity: 1, unit: 'bunch' },
-          { name: 'Garlic', quantity: 2, unit: 'cloves' },
-          { name: 'Breadcrumbs', quantity: 100, unit: 'g' },
-          { name: 'Flour', quantity: 100, unit: 'g' },
-          { name: 'Egg', quantity: 2, unit: 'pcs' },
-          { name: 'Oil', quantity: 500, unit: 'ml' }
+          { name: 'Куриное филе', quantity: 4, unit: 'шт' },
+          { name: 'Масло сливочное', quantity: 150, unit: 'г' },
+          { name: 'Укроп', quantity: 1, unit: 'пучок' },
+          { name: 'Чеснок', quantity: 2, unit: 'зуб.' },
+          { name: 'Панировочные сухари', quantity: 100, unit: 'г' },
+          { name: 'Мука', quantity: 100, unit: 'г' },
+          { name: 'Яйцо', quantity: 2, unit: 'шт' },
+          { name: 'Масло растительное', quantity: 500, unit: 'мл' }
         ],
         steps: [
-          'Mix softened butter with chopped dill and crushed garlic. Chill into 4 logs.',
-          'Pound the fillets thin, wrap each around a butter log, sealing well.',
-          'Coat in flour, beaten egg, then breadcrumbs. Repeat egg and breadcrumbs once.',
-          'Freeze 15 minutes so the butter stays inside.',
-          'Deep-fry at 175 °C for 6-8 minutes until deep golden. Rest 3 minutes before cutting.'
+          'Смешайте размягчённое масло с рубленым укропом и давленым чесноком. Охладите, сформировав 4 брусочка.',
+          'Отбейте филе тонко, заверните каждое вокруг брусочка масла, хорошо запечатав.',
+          'Обваляйте в муке, взбитом яйце, затем в сухарях. Повторите яйцо и сухари ещё раз.',
+          'Заморозьте 15 минут, чтобы масло осталось внутри.',
+          'Жарьте во фритюре при 175 °C 6–8 минут до тёмно-золотистого цвета. Дайте отдохнуть 3 минуты перед разрезом.'
         ]
       },
       {
         id: 'olivier',
-        name: 'Olivier salad',
-        category: 'Salads',
+        name: 'Салат «Оливье»',
+        category: 'Салаты',
         image: 'img/olivier.jpg',
-        description: 'Festive potato salad with chicken, eggs, pickles and peas in mayonnaise.',
+        description: 'Праздничный картофельный салат с курицей, яйцами, солёными огурцами и горошком в майонезе.',
         servings: 8,
         timeMinutes: 60,
         ingredients: [
-          { name: 'Potatoes', quantity: 4, unit: 'pcs' },
-          { name: 'Carrot', quantity: 2, unit: 'pcs' },
-          { name: 'Egg', quantity: 5, unit: 'pcs' },
-          { name: 'Chicken breast', quantity: 400, unit: 'g' },
-          { name: 'Pickles', quantity: 200, unit: 'g' },
-          { name: 'Green peas', quantity: 1, unit: 'can' },
-          { name: 'Mayonnaise', quantity: 200, unit: 'g' }
+          { name: 'Картофель', quantity: 4, unit: 'шт' },
+          { name: 'Морковь', quantity: 2, unit: 'шт' },
+          { name: 'Яйцо', quantity: 5, unit: 'шт' },
+          { name: 'Куриная грудка', quantity: 400, unit: 'г' },
+          { name: 'Солёные огурцы', quantity: 200, unit: 'г' },
+          { name: 'Зелёный горошек', quantity: 1, unit: 'банка' },
+          { name: 'Майонез', quantity: 200, unit: 'г' }
         ],
         steps: [
-          'Boil the potatoes, carrots and eggs until done. Cool and peel.',
-          'Poach the chicken breast in salted water for 25 minutes. Cool.',
-          'Dice everything into small even cubes, including the pickles.',
-          'Fold in the drained peas and mayonnaise. Season with salt and pepper.',
-          'Chill at least 1 hour before serving.'
+          'Отварите картофель, морковь и яйца до готовности. Остудите и очистите.',
+          'Отварите куриную грудку в подсоленной воде 25 минут. Остудите.',
+          'Нарежьте всё мелкими ровными кубиками, включая огурцы.',
+          'Добавьте отцеженный горошек и майонез. Посолите и поперчите по вкусу.',
+          'Охладите не менее 1 часа перед подачей.'
         ]
       },
       {
         id: 'syrniki',
-        name: 'Syrniki',
-        category: 'Breakfast',
+        name: 'Сырники',
+        category: 'Завтраки',
         image: 'img/syrniki.jpg',
-        description: 'Cottage cheese pancakes, crisp outside and soft inside. Weekend breakfast favorite.',
+        description: 'Сырники из творога — хрустящие снаружи и мягкие внутри. Любимый завтрак выходного дня.',
         servings: 3,
         timeMinutes: 30,
         ingredients: [
-          { name: 'Cottage cheese', quantity: 500, unit: 'g' },
-          { name: 'Egg', quantity: 2, unit: 'pcs' },
-          { name: 'Flour', quantity: 4, unit: 'tbsp' },
-          { name: 'Sugar', quantity: 2, unit: 'tbsp' },
-          { name: 'Oil', quantity: 3, unit: 'tbsp' }
+          { name: 'Творог', quantity: 500, unit: 'г' },
+          { name: 'Яйцо', quantity: 2, unit: 'шт' },
+          { name: 'Мука', quantity: 4, unit: 'ст. л.' },
+          { name: 'Сахар', quantity: 2, unit: 'ст. л.' },
+          { name: 'Масло растительное', quantity: 3, unit: 'ст. л.' }
         ],
         steps: [
-          'Mix cottage cheese, eggs, sugar and flour into a thick dough.',
-          'Shape small patties with floured hands, about 1.5 cm thick.',
-          'Fry in oil over medium heat, 3-4 minutes per side until golden.',
-          'Serve warm with sour cream, jam or fresh berries.'
+          'Смешайте творог, яйца, сахар и муку в густое тесто.',
+          'Сформируйте небольшие лепёшки мокрыми руками, толщиной около 1,5 см.',
+          'Жарьте на масле на среднем огне по 3–4 минуты с каждой стороны до золотистого цвета.',
+          'Подавайте тёплыми со сметаной, вареньем или свежими ягодами.'
         ]
       }
     ]
