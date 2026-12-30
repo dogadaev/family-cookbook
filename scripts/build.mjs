@@ -15,6 +15,14 @@ const esc = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+const plural = (n, [one, few, many]) => {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+};
+
 /* ---------- SVG icons ----------
    Every icon carries inline size/fill/stroke attributes so it can never
    render as an unsized black shape, even if the stylesheet is stale or
@@ -36,6 +44,10 @@ const icons = {
   pot: icon('<path d="M5 11h14v5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-5z"/><path d="M3 11h18M9 7c0-1 .5-1.5 1-2M14 7c0-1 .5-1.5 1-2"/>'),
 };
 
+const FONT_LINKS = `  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">`;
+
 /* ---------- Shared page shell ---------- */
 
 const page = ({ title, active, body, pageClass = '', init = '' }) => `<!DOCTYPE html>
@@ -44,20 +56,22 @@ const page = ({ title, active, body, pageClass = '', init = '' }) => `<!DOCTYPE 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)}</title>
+  <meta name="description" content="Семейная кулинарная книга: любимые рецепты, меню и список покупок.">
+${FONT_LINKS}
   <link rel="stylesheet" href="styles.css">
 </head>
 <body${pageClass ? ` class="${pageClass}"` : ''}>
-  <nav class="nav">
-    <a href="index.html" class="brand"><span class="brand-icon">${icons.pot}</span>Семейная кулинарная книга</a>
-    <span class="nav-links">
-      <a href="index.html"${active === 'menu' ? ' class="active"' : ''}>Меню</a>
-      <a href="list.html"${active === 'list' ? ' class="active"' : ''}>Список покупок <span class="badge"></span></a>
-    </span>
-  </nav>
+  <header class="nav">
+    <a href="index.html" class="brand"><span class="brand-icon">${icons.pot}</span><span class="brand-name">Семейная кулинарная книга</span></a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="index.html" class="nav-link nav-menu-link${active === 'menu' ? ' active' : ''}">${icons.menu}<span>Меню</span></a>
+      <a href="list.html" class="nav-link${active === 'list' ? ' active' : ''}" aria-label="Список покупок">${icons.list}<span>Список покупок</span><span class="badge"></span></a>
+    </nav>
+  </header>
   <main>
 ${body}
   </main>
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" aria-label="Мобильная навигация">
     <a href="index.html"${active === 'menu' ? ' class="active"' : ''}>${icons.menu}<span>Меню</span></a>
     <a href="list.html"${active === 'list' ? ' class="active"' : ''}>${icons.list}<span>Список</span><span class="badge"></span></a>
   </nav>
@@ -100,11 +114,25 @@ const CATEGORY_SLUGS = {
 
 const slug = (category) => CATEGORY_SLUGS[category] || 'cat';
 
+const servingsLabel = (n) => `${n} ${plural(n, ['порция', 'порции', 'порций'])}`;
+const ingredientsLabel = (n) => `${n} ${plural(n, ['ингредиент', 'ингредиента', 'ингредиентов'])}`;
+const recipesLabel = (n) => `${n} ${plural(n, ['рецепт', 'рецепта', 'рецептов'])}`;
+
 const card = (recipe) => `      <article class="card">
+        <div class="card-media">
+          <a href="recipe-${esc(recipe.id)}.html" class="card-media-link" tabindex="-1" aria-hidden="true">
+            <img src="${esc(recipe.image)}" alt="${esc(recipe.name)}" loading="lazy" decoding="async">
+            <span class="card-time">${icons.clock}${recipe.timeMinutes} мин</span>
+          </a>
+          <button class="btn card-add" data-add="${esc(recipe.id)}" aria-label="Добавить ингредиенты: ${esc(recipe.name)}">${icons.plus}<span>В список</span></button>
+        </div>
         <div class="card-body">
           <h3><a href="recipe-${esc(recipe.id)}.html">${esc(recipe.name)}</a></h3>
+          <div class="card-meta">
+            <span>${icons.servings}${servingsLabel(recipe.servings)}</span>
+            <span>${icons.list}${ingredientsLabel(recipe.ingredients.length)}</span>
+          </div>
         </div>
-        <button class="btn btn-secondary card-add" data-add="${esc(recipe.id)}" aria-label="Добавить ингредиенты: ${esc(recipe.name)}">${icons.plus}<span>В список</span></button>
       </article>`;
 
 const categories = [...new Set(recipes.map((recipe) => recipe.category))];
@@ -114,16 +142,25 @@ const chips = `    <nav class="chips" data-chips aria-label="Категории"
 ${categories.map((category) => `      <button type="button" class="chip" data-filter="${slug(category)}">${esc(category)}</button>`).join('\n')}
     </nav>`;
 
-const indexBody = `    <header class="page-header">
-      <h1>Семейное меню</h1>
-      <p>Выберите блюдо, чтобы увидеть рецепт, или сразу добавьте ингредиенты в список покупок.</p>
+const indexBody = `    <header class="hero">
+      <p class="hero-overline">Домашняя кухня · проверенные рецепты</p>
+      <h1 class="hero-title">Семейное <em>меню</em></h1>
+      <p class="hero-sub">Выберите блюдо, чтобы увидеть рецепт, или добавьте все ингредиенты в список покупок одним касанием.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>${recipes.length}</strong><span>${plural(recipes.length, ['рецепт', 'рецепта', 'рецептов'])}</span></div>
+        <div class="stat"><strong>${categories.length}</strong><span>${plural(categories.length, ['категория', 'категории', 'категорий'])}</span></div>
+      </div>
     </header>
 ${chips}
 ${categories
   .map((category) => {
-    const cards = recipes.filter((recipe) => recipe.category === category).map(card).join('\n');
+    const inCategory = recipes.filter((recipe) => recipe.category === category);
+    const cards = inCategory.map(card).join('\n');
     return `    <section class="category" id="cat-${slug(category)}">
-      <h2>${esc(category)}</h2>
+      <div class="category-head">
+        <h2>${esc(category)}</h2>
+        <span class="category-count">${recipesLabel(inCategory.length)}</span>
+      </div>
       <div class="cards">
 ${cards}
       </div>
@@ -140,36 +177,40 @@ const recipePage = (recipe) =>
     pageClass: 'recipe-page',
     body: `    <div class="recipe-layout">
       <a href="index.html" class="back-link">${icons.back} Назад к меню</a>
-      <img class="recipe-hero" src="${esc(recipe.image)}" alt="${esc(recipe.name)}" decoding="async">
-      <div class="recipe-header">
-        <p class="category-label">${esc(recipe.category)}</p>
-        <h1>${esc(recipe.name)}</h1>
-        <div class="recipe-meta">
-          <span>${icons.servings}${recipe.servings} порц.</span>
-          <span>${icons.clock}${recipe.timeMinutes} мин</span>
+      <div class="recipe-hero">
+        <img class="recipe-hero-img" src="${esc(recipe.image)}" alt="${esc(recipe.name)}" decoding="async">
+        <div class="recipe-hero-overlay">
+          <p class="category-label">${esc(recipe.category)}</p>
+          <h1>${esc(recipe.name)}</h1>
+          <div class="recipe-meta">
+            <span class="meta-pill">${icons.servings}${servingsLabel(recipe.servings)}</span>
+            <span class="meta-pill">${icons.clock}${recipe.timeMinutes} мин</span>
+          </div>
         </div>
-        <p class="recipe-description">${esc(recipe.description)}</p>
       </div>
-      <div class="sticky-cta">
-        <button class="btn btn-primary btn-block" data-add="${esc(recipe.id)}">${icons.cart}<span>Добавить все ингредиенты в список</span></button>
-      </div>
-      <section class="recipe-section">
-        <h2>Ингредиенты</h2>
-        <ul class="ingredients">
+      <p class="recipe-description">${esc(recipe.description)}</p>
+      <div class="recipe-columns">
+        <section class="recipe-section ingredients-section">
+          <h2>Ингредиенты</h2>
+          <ul class="ingredients">
 ${recipe.ingredients
   .map((ingredient) => {
     const amount = [ingredient.quantity ?? '', ingredient.unit].filter(Boolean).join(' ');
-    return `          <li><span class="ing-name">${esc(ingredient.name)}</span>${amount ? `<span class="ing-amount">${esc(amount)}</span>` : ''}</li>`;
+    return `            <li><span class="ing-name">${esc(ingredient.name)}</span>${amount ? `<span class="ing-amount">${esc(amount)}</span>` : ''}</li>`;
   })
   .join('\n')}
-        </ul>
-      </section>
-      <section class="recipe-section">
-        <h2>Приготовление</h2>
-        <ol class="steps">
-${recipe.steps.map((step) => `          <li><span>${esc(step)}</span></li>`).join('\n')}
-        </ol>
-      </section>
+          </ul>
+          <div class="sticky-cta">
+            <button class="btn btn-primary btn-block" data-add="${esc(recipe.id)}">${icons.cart}<span>Добавить в список покупок</span></button>
+          </div>
+        </section>
+        <section class="recipe-section steps-section">
+          <h2>Приготовление</h2>
+          <ol class="steps">
+${recipe.steps.map((step) => `            <li><span>${esc(step)}</span></li>`).join('\n')}
+          </ol>
+        </section>
+      </div>
     </div>`,
   });
 
@@ -204,7 +245,8 @@ const listPage = () =>
 
       <div id="empty-state" class="empty-state" hidden>
         <div class="empty-icon">${icons.cart}</div>
-        <p>Список пуст.<br>Добавьте ингредиенты из рецепта в меню.</p>
+        <h2>Список пока пуст</h2>
+        <p>Добавьте ингредиенты из любого рецепта —<br>они появятся здесь.</p>
         <a href="index.html" class="btn btn-primary">Открыть меню</a>
       </div>
     </div>`,
@@ -301,10 +343,12 @@ const redirectPage = () => `<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Семейная кулинарная книга — Рецепт</title>
+${FONT_LINKS}
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="redirect-page">
   <main>
+    <span class="brand-icon">${icons.pot}</span>
     <p>Перенаправление на рецепт…</p>
     <p><a href="index.html">Назад к меню</a></p>
   </main>
