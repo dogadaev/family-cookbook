@@ -40,7 +40,11 @@ Workflow: per `AGENTS.md`, every push includes an updated progress spec.
 
 - **Session 1 (this)**:
   - Commit 1: spec + draft PR #5 opened immediately.
-  - Commit 2 (this): full implementation — Russian `data.js`, rewritten
+  - Commit 3: `AGENTS.md` updated per user request — new rule 5 (draft PR at
+    task start, description updated after every push) and a new "Keep tests
+    light" section (small fast suite, prune redundant tests, no heavy E2E
+    infrastructure).
+  - Commit 2: full implementation — Russian `data.js`, rewritten
     `build.mjs` (Russian UI, no theme toggle, no card images, Cyrillic-safe
     category slugs), trimmed `app.js` (theme logic removed), `styles.css`
     (narrower text-only cards 3/4/5 columns, theme styles removed, automatic
