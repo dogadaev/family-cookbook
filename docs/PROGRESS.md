@@ -1,7 +1,7 @@
 # Minimal Cards: Title + Button Only — Progress Spec
 
 Branch: `vibe/title-button-cards-aecf11`
-PR: (draft, opened at task start, updated on every push)
+PR: #6 (draft, updated on every push)
 
 Workflow: per `AGENTS.md`, every push includes an updated progress spec.
 
@@ -13,25 +13,30 @@ from menu cards; both stay on the individual recipe pages.
 
 ## Tasks
 
-- [ ] **Card template** — `scripts/build.mjs`: card keeps only `<h3>` title
+- [x] **Card template** — `scripts/build.mjs`: card keeps only `<h3>` title
   link and the round add button; `.card-meta` and `.description` removed
-- [ ] **Very narrow grid** — `docs/styles.css`: cards grid uses narrow
-  auto-fill columns (minmax ~170px) instead of fixed 1/3/4/5 columns; card
-  padding/gap tightened; unused `.card-meta` / `.description` styles pruned
-- [ ] **Tests** — extend the existing build test: cards contain no meta, no
-  description, no images; still link every recipe page
-- [ ] **Rebuild + verify** — see checklist
+- [x] **Very narrow grid** — `docs/styles.css`: cards grid now uses
+  `repeat(auto-fill, minmax(160px, 1fr))` at all widths (replaces fixed
+  1/3/4/5 columns); card padding 8px 10px, gap 8px; unused `.card-meta` /
+  `.card-body .description` styles pruned
+- [x] **Tests** — existing build test extended: cards contain no meta, no
+  description, no images, but do contain title + add button; recipe-page test
+  now also asserts meta + description are still present there
+- [x] **Rebuild + verify** — done, see checklist
 
 ## Verification checklist
 
-- [ ] `node scripts/build.mjs` generates all pages cleanly
-- [ ] `node --test tests/*.test.cjs` passes
-- [ ] No `card-meta` / `description` inside cards on index.html (grepped)
-- [ ] Recipe pages still show meta + description (unchanged)
+- [x] `node scripts/build.mjs` generates all pages cleanly
+- [x] `node --test tests/*.test.cjs` passes (8/8)
+- [x] No `card-meta` / `description` inside cards on index.html (grepped: 0 matches)
+- [x] Recipe pages still show meta + description (grepped, asserted in tests)
 - [ ] Visual check in browser (mobile/desktop)
 
 ## Log
 
 - **Session 1 (this)**:
-  - Commit 1: this spec + draft PR opened immediately.
-  - Next: implementation (template + styles + tests), rebuild, verify.
+  - Commit 1: spec + draft PR #6 opened immediately.
+  - Commit 2: full implementation — card template stripped to title + button,
+    styles.css narrow auto-fill grid (minmax 160px) + pruned unused styles,
+    tests extended (still 8 total). Build clean, 8/8 tests pass, greps
+    verified. Only remaining: manual visual check in browser.
