@@ -1,9 +1,9 @@
 # Russian UI + Narrow Cards + No Theme Toggle — Progress Spec
 
 Branch: `vibe/russian-narrow-cards-b3fb6d`
+PR: #5 (draft, updated on every push)
 
 Workflow: per `AGENTS.md`, every push includes an updated progress spec.
-PR is created at the start and updated after every push.
 
 ## Goal
 
@@ -15,24 +15,33 @@ PR is created at the start and updated after every push.
 
 ## Tasks
 
-- [ ] **Russian translation** — `docs/js/data.js` (names, categories, descriptions,
-  ingredients, steps, units) and all UI strings in `scripts/build.mjs`
-- [ ] **Narrower cards, no menu images** — cards become compact text-only rows;
-  photos only on `recipe-<id>.html` pages
-- [ ] **Remove theme toggle** — drop button from nav/bottom-nav, drop
-  `initThemeToggle`/`toggleTheme` from `app.js`, drop `data-theme` override CSS
-- [ ] **Lighter tests** — trim `tests/` to essential assertions only
-- [ ] **Rebuild + verify** — `node scripts/build.mjs`, `node --test tests/*.test.cjs`
+- [x] **Russian translation** — `docs/js/data.js` (names, categories, descriptions,
+  ingredients, steps, units) and all UI strings in `scripts/build.mjs`; `lang="ru"`
+- [x] **Narrower cards, no menu images** — cards are compact text-only rows;
+  grid went from 2–3 columns to 3/4/5 columns (720/1000/1280px); photos only on
+  `recipe-<id>.html` pages. Category slugs use an explicit map (Cyrillic-safe).
+- [x] **Remove theme toggle** — button dropped from nav/bottom-nav, theme logic
+  removed from `app.js`, `data-theme` override CSS and inline init script removed;
+  dark mode is now automatic via `prefers-color-scheme` only
+- [x] **Lighter tests** — 14 → 8 tests; new assertions: cards contain no `<img>`,
+  no theme toggle in any generated page
+- [x] **Rebuild + verify** — done, see checklist
 
 ## Verification checklist
 
-- [ ] `node scripts/build.mjs` generates all pages cleanly
-- [ ] `node --test tests/*.test.cjs` passes
-- [ ] No `data-theme-toggle` anywhere in generated HTML
-- [ ] No `<img>` inside `.card` on index.html; hero image present on recipe pages
-- [ ] All visible strings are Russian
+- [x] `node scripts/build.mjs` generates all pages cleanly
+- [x] `node --test tests/*.test.cjs` passes (8/8)
+- [x] No `data-theme-toggle` / `fc-theme` / sun/moon icons anywhere (grepped)
+- [x] No `<img>` inside cards on index.html (0 matches); hero image present on recipe pages
+- [x] All visible strings are Russian (`lang="ru"`, headings checked)
+- [ ] Visual check in browser (mobile/desktop)
 
 ## Log
 
-- **Session 1 (this)**: spec written, draft PR opened. Starting with data.js
-  translation.
+- **Session 1 (this)**:
+  - Commit 1: spec + draft PR #5 opened immediately.
+  - Commit 2 (this): full implementation — Russian `data.js`, rewritten
+    `build.mjs` (Russian UI, no theme toggle, no card images, Cyrillic-safe
+    category slugs), trimmed `app.js` (theme logic removed), `styles.css`
+    (narrower text-only cards 3/4/5 columns, theme styles removed, automatic
+    dark mode only), tests trimmed 14 → 8. Build clean, 8/8 tests pass.
