@@ -1,42 +1,43 @@
-# Minimal Cards: Title + Button Only — Progress Spec
+# Category Chips as Filters — Progress Spec
 
-Branch: `vibe/title-button-cards-aecf11`
-PR: #6 (draft, updated on every push)
+Branch: `vibe/category-filters-8cf13c`
+PR: draft, opened at task start per `AGENTS.md`, updated on every push.
 
 Workflow: per `AGENTS.md`, every push includes an updated progress spec.
 
 ## Goal
 
-Make recipe cards very narrow so each card fits only the dish title and the
-add-to-list button. Remove the meta row (servings/time) and the description
-from menu cards; both stay on the individual recipe pages.
+Category chips on the menu page must work as **filters**, not scroll anchors.
+Today chips are `<a href="#cat-...">` links and `FCApp.initScrollSpy()` only
+highlights the chip of the section currently scrolled into view. Required
+behavior: clicking a chip shows only that category's recipes; a "Все" (All)
+chip clears the filter and shows every category again.
 
 ## Tasks
 
-- [x] **Card template** — `scripts/build.mjs`: card keeps only `<h3>` title
-  link and the round add button; `.card-meta` and `.description` removed
-- [x] **Very narrow grid** — `docs/styles.css`: cards grid now uses
-  `repeat(auto-fill, minmax(160px, 1fr))` at all widths (replaces fixed
-  1/3/4/5 columns); card padding 8px 10px, gap 8px; unused `.card-meta` /
-  `.card-body .description` styles pruned
-- [x] **Tests** — existing build test extended: cards contain no meta, no
-  description, no images, but do contain title + add button; recipe-page test
-  now also asserts meta + description are still present there
-- [x] **Rebuild + verify** — done, see checklist
+- [ ] **Chips become filter buttons** — `scripts/build.mjs`: chips rendered as
+  `<button type="button" class="chip" data-filter="...">` plus a "Все" chip
+  with `data-filter="all"`, active by default; scroll-spy init replaced by
+  filter init
+- [ ] **Filter logic** — `docs/js/app.js`: `initScrollSpy` replaced by
+  `initCategoryFilter` — click toggles `.active` on chips and `hidden` on
+  `.category` sections so only the selected category (or all) is visible
+- [ ] **Styles** — `docs/styles.css`: prune now-unused `scroll-margin-top`
+  on `.category` (anchor scrolling is gone); chip styles keep working on
+  `<button>` elements
+- [ ] **Tests** — `tests/build.test.cjs` extended: index.html has an
+  all-chip and one filter chip per category, filter init is wired
+- [ ] **Rebuild + verify** — done, see checklist
 
 ## Verification checklist
 
-- [x] `node scripts/build.mjs` generates all pages cleanly
-- [x] `node --test tests/*.test.cjs` passes (8/8)
-- [x] No `card-meta` / `description` inside cards on index.html (grepped: 0 matches)
-- [x] Recipe pages still show meta + description (grepped, asserted in tests)
-- [ ] Visual check in browser (mobile/desktop)
+- [ ] `node scripts/build.mjs` generates all pages cleanly
+- [ ] `node --test tests/*.test.cjs` passes
+- [ ] Chips in index.html are `data-filter` buttons incl. `data-filter="all"`
+- [ ] No `initScrollSpy` left in generated pages or `docs/js/app.js`
+- [ ] Manual browser check: clicking a chip filters, "Все" resets
 
 ## Log
 
 - **Session 1 (this)**:
-  - Commit 1: spec + draft PR #6 opened immediately.
-  - Commit 2: full implementation — card template stripped to title + button,
-    styles.css narrow auto-fill grid (minmax 160px) + pruned unused styles,
-    tests extended (still 8 total). Build clean, 8/8 tests pass, greps
-    verified. Only remaining: manual visual check in browser.
+  - Commit 1: this spec + draft PR opened immediately.
