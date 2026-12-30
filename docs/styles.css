@@ -375,13 +375,6 @@ main {
 
 .category {
   margin-top: 18px;
-  scroll-margin-top: 108px;
-}
-
-@media (min-width: 720px) {
-  .category {
-    scroll-margin-top: calc(var(--nav-height) + 60px);
-  }
 }
 
 .category h2 {
