@@ -7,26 +7,20 @@
     });
   }
 
-  function initScrollSpy() {
+  function initCategoryFilter() {
     const chips = document.querySelectorAll('[data-chips] .chip');
-    if (!chips.length || !('IntersectionObserver' in root)) return;
-    const byId = {};
+    const sections = document.querySelectorAll('.category[id]');
+    if (!chips.length || !sections.length) return;
     chips.forEach((chip) => {
-      byId[chip.getAttribute('href').slice(1)] = chip;
-    });
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          chips.forEach((chip) => chip.classList.remove('active'));
-          const chip = byId[entry.target.id];
-          if (chip) chip.classList.add('active');
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+        chips.forEach((c) => c.classList.toggle('active', c === chip));
+        sections.forEach((section) => {
+          section.hidden = filter !== 'all' && section.id !== 'cat-' + filter;
         });
-      },
-      { rootMargin: '-25% 0px -65% 0px' }
-    );
-    document.querySelectorAll('.category[id]').forEach((section) => observer.observe(section));
+      });
+    });
   }
 
-  root.FCApp = { refreshBadge, initScrollSpy };
+  root.FCApp = { refreshBadge, initCategoryFilter };
 })(typeof self !== 'undefined' ? self : this);

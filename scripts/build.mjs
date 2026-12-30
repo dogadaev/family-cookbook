@@ -138,7 +138,8 @@ const card = (recipe) => `      <article class="card">
 const categories = [...new Set(recipes.map((recipe) => recipe.category))];
 
 const chips = `    <nav class="chips" data-chips aria-label="Категории">
-${categories.map((category) => `      <a href="#cat-${slug(category)}" class="chip">${esc(category)}</a>`).join('\n')}
+      <button type="button" class="chip active" data-filter="all">Все</button>
+${categories.map((category) => `      <button type="button" class="chip" data-filter="${slug(category)}">${esc(category)}</button>`).join('\n')}
     </nav>`;
 
 const indexBody = `    <header class="hero">
@@ -367,7 +368,7 @@ writeFileSync(
     title: 'Семейная кулинарная книга — Меню',
     active: 'menu',
     body: indexBody,
-    init: 'FCApp.initScrollSpy();',
+    init: 'FCApp.initCategoryFilter();',
   }).replace('</body>', `${addButtonsScript()}\n</body>`)
 );
 

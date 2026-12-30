@@ -29,10 +29,11 @@
       </div>
     </header>
     <nav class="chips" data-chips aria-label="Категории">
-      <a href="#cat-soups" class="chip">Супы</a>
-      <a href="#cat-main" class="chip">Основные блюда</a>
-      <a href="#cat-salads" class="chip">Салаты</a>
-      <a href="#cat-breakfast" class="chip">Завтраки</a>
+      <button type="button" class="chip active" data-filter="all">Все</button>
+      <button type="button" class="chip" data-filter="soups">Супы</button>
+      <button type="button" class="chip" data-filter="main">Основные блюда</button>
+      <button type="button" class="chip" data-filter="salads">Салаты</button>
+      <button type="button" class="chip" data-filter="breakfast">Завтраки</button>
     </nav>
     <section class="category" id="cat-soups">
       <div class="category-head">
@@ -154,7 +155,7 @@
   <script src="js/logic.js"></script>
   <script src="js/store.js"></script>
   <script src="js/app.js"></script>
-  <script>FCApp.refreshBadge();FCApp.initScrollSpy();</script>
+  <script>FCApp.refreshBadge();FCApp.initCategoryFilter();</script>
 <script>
     const RECIPES = {"borscht":{"ingredients":[{"name":"Говядина","quantity":500,"unit":"г"},{"name":"Свёкла","quantity":2,"unit":"шт"},{"name":"Картофель","quantity":4,"unit":"шт"},{"name":"Капуста","quantity":300,"unit":"г"},{"name":"Морковь","quantity":1,"unit":"шт"},{"name":"Лук","quantity":1,"unit":"шт"},{"name":"Томатная паста","quantity":2,"unit":"ст. л."},{"name":"Чеснок","quantity":2,"unit":"зуб."},{"name":"Сметана","quantity":100,"unit":"г"}]},"varenyky":{"ingredients":[{"name":"Мука","quantity":500,"unit":"г"},{"name":"Картофель","quantity":1,"unit":"кг"},{"name":"Лук","quantity":2,"unit":"шт"},{"name":"Масло сливочное","quantity":100,"unit":"г"},{"name":"Сметана","quantity":200,"unit":"г"},{"name":"Соль","quantity":1,"unit":"ч. л."},{"name":"Яйцо","quantity":1,"unit":"шт"}]},"chicken-kiev":{"ingredients":[{"name":"Куриное филе","quantity":4,"unit":"шт"},{"name":"Масло сливочное","quantity":150,"unit":"г"},{"name":"Укроп","quantity":1,"unit":"пучок"},{"name":"Чеснок","quantity":2,"unit":"зуб."},{"name":"Панировочные сухари","quantity":100,"unit":"г"},{"name":"Мука","quantity":100,"unit":"г"},{"name":"Яйцо","quantity":2,"unit":"шт"},{"name":"Масло растительное","quantity":500,"unit":"мл"}]},"olivier":{"ingredients":[{"name":"Картофель","quantity":4,"unit":"шт"},{"name":"Морковь","quantity":2,"unit":"шт"},{"name":"Яйцо","quantity":5,"unit":"шт"},{"name":"Куриная грудка","quantity":400,"unit":"г"},{"name":"Солёные огурцы","quantity":200,"unit":"г"},{"name":"Зелёный горошек","quantity":1,"unit":"банка"},{"name":"Майонез","quantity":200,"unit":"г"}]},"syrniki":{"ingredients":[{"name":"Творог","quantity":500,"unit":"г"},{"name":"Яйцо","quantity":2,"unit":"шт"},{"name":"Мука","quantity":4,"unit":"ст. л."},{"name":"Сахар","quantity":2,"unit":"ст. л."},{"name":"Масло растительное","quantity":3,"unit":"ст. л."}]}};
     document.querySelectorAll('[data-add]').forEach((button) => {

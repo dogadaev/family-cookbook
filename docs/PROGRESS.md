@@ -1,7 +1,7 @@
 # UI Overhaul: Modern Look-Maxing Redesign — Progress Spec
 
 Branch: `vibe/ui-overhaul-69986e`
-PR: draft, updated on every push
+PR: #8 (draft, updated on every push)
 
 Workflow: per `AGENTS.md`, every push includes an updated progress spec.
 
@@ -28,6 +28,14 @@ this is a design and template overhaul only.
   column → two columns at 900px; hover styles gated by (hover: hover);
   prefers-reduced-motion respected.
 
+## Integrated from main (PR #7, merged mid-task)
+
+- Category chips are **filter buttons** (`data-filter`, "Все" all-chip
+  starts active), not anchor links; `FCApp.initCategoryFilter()` replaces
+  scroll-spy; `.category` scroll-margin pruned (kept pruned in the new
+  stylesheet). Filter behavior works unchanged with the new design; card
+  rise animations replay on filter change (hidden → shown).
+
 ## Tasks
 
 - [x] **Spec + branch + draft PR** — commit 1, PR #8
@@ -36,41 +44,41 @@ this is a design and template overhaul only.
 - [x] **Templates** — `scripts/build.mjs`: page shell (fonts, responsive
   header), hero, image cards, recipe hero overlay, list/empty states;
   regenerate `docs/*.html`
-- [x] **Tests** — update `tests/build.test.cjs` for image cards (old
-  "no images in cards" assertions superseded by this redesign); full suite
-  green
+- [x] **Tests** — `tests/build.test.cjs` updated for image cards (old
+  "no images in cards" assertions superseded by this redesign)
+- [x] **Merge origin/main (PR #7 category filters)** — conflicts resolved
+  keeping both intents: new design + filter chips/init/tests; scroll-margin
+  prune kept
 - [ ] **Final** — verification checklist ticked, PR marked ready
 
 ## Verification checklist
 
-- [x] `node scripts/build.mjs` regenerates all pages cleanly
-- [x] `node --test tests/*.test.cjs` passes (8/8)
+- [x] `node scripts/build.mjs` regenerates all pages cleanly (re-run after merge)
+- [x] `node --test tests/*.test.cjs` passes (10/10 after merge: 8 overhaul +
+  2 filter tests from PR #7)
 - [x] Generated index.html cards contain image + title + meta + add button
   (asserted in build.test.cjs; 5 cards = 5 recipes)
 - [x] Recipe pages keep photo, h1, meta, description, add button
   (asserted in build.test.cjs)
 - [x] No theme toggle in output (asserted in build.test.cjs)
+- [x] Filter chips contract + behavior (asserted by PR #7 tests, kept)
 - [ ] Visual check in browser (mobile/desktop) — manual (no headless
   browser in sandbox)
 
 ## Log
 
-- **Session 1 (this)**:
+- **Session 1**:
   - Commit 1: spec + branch `vibe/ui-overhaul-69986e` + draft PR #8 opened.
   - Commit 2: full `docs/styles.css` design system rewrite — warm cream /
     paprika gradient tokens + dark mode, Manrope/Playfair type scale, glass
     nav + chips, image cards with overlapping add FAB, recipe hero overlay,
     timeline steps, gradient progress, animated checkboxes, staggered rise
     animations, hover gated by (hover: hover), reduced-motion support.
-    Verified: 8/8 tests still pass (tests don't inspect CSS).
-  - Commit 3: build.mjs template overhaul — Google Fonts (Manrope +
-    Playfair Display) with preconnect, responsive glass header (mobile top
-    bar + bottom tabs, desktop nav), hero with gradient serif accent + stats,
-    image cards (glass time pill, overlapping add FAB, servings/ingredients
-    meta with Russian pluralization), recipe hero overlay with glass meta
-    pills, two-column desktop recipe layout with sticky ingredients + CTA,
-    timeline steps, restyled list/empty/redirect pages. Generated docs/*.html
-    regenerated. build.test.cjs updated: cards now assert image + title +
-    meta + add button (old minimal-card assertions superseded). Verified:
-    build clean, 8/8 tests pass.
-  - Next: final checklist + PR ready (manual visual check pending).
+    Verified: 8/8 tests pass.
+  - Commit 3: build.mjs template overhaul + regenerated pages + tests
+    updated for image cards. Verified: build clean, 8/8 tests pass.
+  - Commit 4 (merge): integrated origin/main (PR #7 category filters).
+    Conflicts in styles.css (.category block: kept new design, dropped
+    scroll-margin per PR #7) and PROGRESS.md (this file). Auto-merged
+    build.mjs/tests/app.js inspected and confirmed semantically correct:
+    filter chips + initCategoryFilter + both test sets present.
